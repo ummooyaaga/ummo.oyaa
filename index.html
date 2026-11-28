@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A0E1F">
+<link rel="icon" type="image/png" sizes="32x32" href="img/app-32.png">
+<link rel="apple-touch-icon" href="img/app-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Oummo">
 <title>Archives du dossier Oummo</title>
 <meta name="description" content="Archives du dossier Oummo : la compilation des lettres oummites en ligne, 1 790 pages de 1964 à 2020, avec les acteurs, les lieux, la chronologie, un glossaire et des chapitres sur la planète décrite dans les lettres.">
 <link rel="alternate" hreflang="fr" href="https://metasciences.fr/"><link rel="alternate" hreflang="en" href="https://metasciences.fr/en/"><link rel="alternate" hreflang="x-default" href="https://metasciences.fr/">
@@ -816,6 +824,14 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 1p
 .ch-warn{margin-top:14px;padding:12px 16px;border-left:3px solid var(--violet);background:var(--violet-soft);border-radius:0 12px 12px 0;font-size:15px;line-height:1.55}.ch-warn h3{margin:0 0 6px;font:700 11.5px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}.ch-warn p{margin:6px 0 0;max-width:76ch}.ch-warn b{color:var(--ink)}
 .ch-life{margin:12px 0 0;font-size:15px}.ch-how{margin-top:12px;font-size:14.5px;color:var(--ink2)}.ch-how summary{cursor:pointer;color:var(--ink)}.ch-how p{max-width:72ch;margin:8px 0 0}
 @media (max-width:640px){.ch-hd{display:none}.ch-l li{grid-template-columns:84px 1fr;row-gap:4px}.ch-e{grid-column:2}.ch-u b{font-size:19px}}
+.af-film{display:flex;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--sheet,transparent);color:inherit;text-decoration:none;max-width:560px}
+.af-film:hover{border-color:var(--amb,#FFB547)}
+.af-film img{width:132px;max-width:38%;aspect-ratio:980/400;object-fit:cover;object-position:50% 30%;border-radius:9px;flex:none}
+.af-film-b{display:flex;flex-direction:column;gap:2px;min-width:0}
+.af-film-b small{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.af-film-b b{font-size:16px}
+.af-film-b span{font-size:13.5px;opacity:.85}
+.af-film-b em{font-style:normal;font-size:13.5px;color:var(--amb,#FFB547);font-weight:600;margin-top:2px}
 .af-sec{padding:22px 0 4px}.af-sec h2{margin:0 0 12px;font-family:var(--disp);font-weight:500;font-size:clamp(20px,3.6vw,26px);letter-spacing:-.015em}.af-sec h2 small{font:500 15px var(--ui);color:var(--ink2)}
 .af-facts{margin:0;padding-left:1.2em;max-width:72ch;font-size:16.5px;line-height:1.6}.af-facts li{margin:.5em 0}.af-facts .cite{font-size:11px}
 .af-bars{display:block;width:100%;height:60px;fill:var(--violet)}.af-bars .z{fill:var(--line2)}
@@ -14376,6 +14392,8 @@ function achHTML(n){const A=ACH[n.id];if(!A)return'';const fem=acFem(n.id);
   <div class="ch-hd"><span>Année d’Oummo</span><span>Événement</span><span>Équivalent terrestre</span></div><ol class="ch-l">${rows}</ol>${life}${A.note?`<p class="fine">${esc(A.note)}</p>`:''}${A.warn?`<div class="ch-warn"><h3>Ce qui ne concorde pas</h3>${A.warn.map(w=>`<p>${w.replace(/\{(\d+)\}/g,(m,p)=>citeLink(+p))}</p>`).join('')}</div>`:''}
   <details class="ch-how"><summary>Comment ces dates sont converties</summary><p>Une année d’Oummo dure 111 312 minutes terrestres : une année terrestre vaut 4,72186 années d’Oummo, soit environ deux mois et demi par année d’Oummo ${citeLink(180)}. Le calendrier compte en ères de 6 000 années d’Oummo depuis l’unification sous un gouvernement unique. Entre la 2<sup>e</sup> et la 3<sup>e</sup> ère s’intercale la « Nuit noire » (AGFUIUU DUUA), longue de 11 750 années d’Oummo, environ 2 490 ans terrestres ${citeLink(813)}.</p><p>Pour obtenir une date terrestre, on part du repère donné par la lettre D541 : en avril 1987, Oummo est en l’an 5923 de la 3<sup>e</sup> ère ${citeLink(812)}. On remonte ensuite le temps ère par ère. La même lettre situe Jésus vers l’an 2541 de la 2<sup>e</sup> ère ; avec ce second repère, les dates de la 2<sup>e</sup> ère tombent environ 2 480 ans plus tard. Les deux repères ne concordent pas, et la lettre prévient elle-même qu’une synchronisation exacte est impossible : les dates terrestres sont des ordres de grandeur. Elles sont données à l’année près seulement pour que l’écart entre deux événements reste lisible.</p></details></section>`}
 
+const FILM_CAST={oeoee95:['0:30','OEOE 95, 31 ans, chef de l’expédition'],innoo33:['0:33','INNOO 33, 18 ans'],uorii19:['0:33','UORII 19, 32 ans'],uurio79:['0:37','UURIO 79, 18 ans'],oddioa1:['0:41','ODDIOA 1, 78 ans, le doyen'],adaa66:['0:44','ADAA 66, 22 ans']};
+function acFilmHTML(n){const c=FILM_CAST[n.id];if(!c)return'';return`<section class="af-sec"><h2>À l’écran</h2><a class="af-film" href="#/fablab/film"><img src="img/fb-film.webp" alt="" loading="lazy" decoding="async"><span class="af-film-b"><small>Court métrage · ${acFem(n.id)?'elle y apparaît':'il y apparaît'}</small><b>Expédition Oummo</b><span>${acFem(n.id)?'Présentée':'Présenté'} à ${c[0]} : « ${c[1]} »</span><em>Voir le film ›</em></span></a></section>`}
 function viewActeur(id){
   setNav('acteurs');const n=aN(id);
   if(!n){view.innerHTML=`<div class="empty"><b>Acteur introuvable</b><a class="linkbtn" href="#/acteurs">Retour à la carte</a></div>`;return}
@@ -14400,6 +14418,7 @@ function viewActeur(id){
    <dl class="lh-facts af-stats"><div><dt>${n.t==='U'?(acFem(n.id)?'Lettres où elle apparaît':'Lettres où il apparaît'):n.aut?'Lettres écrites':'Lettres reçues'}</dt><dd>${n.docs.length}</dd></div><div><dt>Cité dans</dt><dd>${n.ment?n.ment+' page'+(n.ment>1?'s':''):'—'}</dd></div><div><dt>${n.grp==='histoire'?'Années des lettres':'Période'}</dt><dd>${y?(y[0]===y[1]?y[0]:y[0]+' – '+y[1]):'—'}</dd></div><div><dt>Thèmes</dt><dd>${th.length?esc(TSHORT[th[0][0]]):'—'}</dd></div></dl></header>
   ${acPhotoUI(n)}
   ${achHTML(n)}
+  ${acFilmHTML(n)}
   ${n.facts.length?`<section class="af-sec"><h2>Ce que disent les documents</h2><ul class="af-facts">${n.facts.map(([t,ps])=>`<li>${acLinkify(t,id)} ${ps.map(citeLink).join(' ')}</li>`).join('')}</ul></section>`:''}
   ${acSigHTML(id,n)}
   ${(()=>{const L=edges.filter(e=>e[2]==='lien');return L.length?`<section class="af-sec"><h2>Autres liens dans les documents</h2><ul class="af-facts">${L.map(e=>{const o=aN(e[0]===id?e[1]:e[0]);return o?`<li><a href="#/acteur/${o.id}">${esc(o.n)}</a> : ${acLinkify(e[5]||'',id)} ${(e[4]||[]).map(([k,p])=>citeLink(p)).join(' ')}</li>`:''}).join('')}</ul></section>`:''})()}
