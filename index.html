@@ -2757,6 +2757,238 @@ a.gx:hover,a.gx:focus-visible{color:var(--acc,#FFB547)}
 .iconbtn:hover{color:var(--violet)}
 #zoom .iconbtn:hover{color:#FFB547}}
 </style>
+<style id="depart-css">
+.ny-yr{font-family:var(--ui);font-weight:600;font-size:.42em;letter-spacing:.04em;color:var(--ink2);vertical-align:.35em;margin-left:.2em;white-space:nowrap}
+.am-s-N{color:#ff6fa0;background:rgba(255,111,160,.10);box-shadow:inset 0 0 0 1px rgba(255,111,160,.55);border:0;outline:1px dashed rgba(255,111,160,.0)}
+.am-s-N{background-image:none;border:1px dashed rgba(255,111,160,.8);padding:1px 7px}
+.cite-n{color:#ff6fa0!important;background:rgba(255,111,160,.12)!important}
+.am-s-K{color:var(--ink2);background:transparent;border:1px dashed var(--ink2);padding:1px 7px}
+.ny-toc{margin:18px 0 0}
+.ny-fig{margin:18px 0 8px}
+.ny-gap{fill:color-mix(in srgb,var(--ink2) 7%,transparent);stroke:var(--line);stroke-dasharray:5 6}
+.ny-step{stroke-dasharray:1;stroke-dashoffset:1}
+.ny-in-view .ny-step{animation:nyDraw 2.6s ease-out forwards}
+@keyframes nyDraw{to{stroke-dashoffset:0}}
+.ny-pt circle{fill:#ff6fa0;stroke:var(--paper);stroke-width:2}
+.ny-pt.w circle{fill:#e8618c;opacity:.75}
+.ny-pt{opacity:0}
+.ny-in-view .ny-pt{animation:nyFade .5s ease-out forwards;animation-delay:var(--d)}
+@keyframes nyFade{to{opacity:1}}
+.ny-arc{fill:color-mix(in srgb,var(--violet) 16%,var(--sheet));stroke:var(--violet);stroke-width:1.2}
+.ny-in-view .ny-arc{animation:nyArc 6s linear infinite;animation-delay:calc(var(--i)*.6s)}
+@keyframes nyArc{0%,9%{fill:var(--violet)}12%,100%{fill:color-mix(in srgb,var(--violet) 16%,var(--sheet))}}
+.ny-crust{fill:color-mix(in srgb,#7DB8FF 18%,var(--sheet));stroke:var(--line)}
+.ny-mant{fill:color-mix(in srgb,#E8875B 22%,var(--sheet))}
+.ny-out{fill:color-mix(in srgb,#FFB547 40%,var(--sheet))}
+.ny-in{fill:#FFD9A0}
+.ny-meta{fill:none;stroke:#ff6fa0;stroke-width:6;opacity:.85}
+.ny-in-view .ny-meta{animation:nyMeta 5s ease-in-out infinite}
+@keyframes nyMeta{0%,100%{stroke-width:3}50%{stroke-width:9}}
+.ny-dk{fill:#1A1405!important}
+.ny-sun{fill:#FFD27A;filter:drop-shadow(0 0 6px rgba(255,210,122,.8))}
+.ny-st{stroke:var(--paper);stroke-width:2}.ny-st.vi{fill:var(--s-H)}.ny-st.pk{fill:var(--s-GR)}.ny-st.tl{fill:var(--s-E)}
+.ny-tl{list-style:none;margin:18px 0 6px;padding:0 0 0 22px;position:relative;max-width:78ch}
+.ny-tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--line),#ff6fa0)}
+.ny-tl li{position:relative;padding:0 0 14px}
+.ny-tl li:before{content:"";position:absolute;left:-21px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid #ff6fa0}
+.ny-tl li:nth-child(-n+4):before{border-color:#e8618c;opacity:.8}
+.ny-tl time{display:block;font:700 13px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--violet)}
+.ny-tl p{margin:2px 0 0;font-size:16px;line-height:1.6}
+.ny-tl li:last-child time{color:#ff6fa0}
+.ny-mem{border-color:#ff6fa0;background:color-mix(in srgb,#ff6fa0 7%,var(--sheet))}
+.ny-mem .vt-pk{color:#ff6fa0}
+.ny-kbw{overflow:hidden;border-radius:18px;border:1px solid var(--line)}
+.ny-kb .ny-kbw img{display:block;width:100%;height:auto;border:0;border-radius:0;transform-origin:30% 35%}
+.ny-kb.ny-in-view .ny-kbw img{animation:nyKB 14s cubic-bezier(.25,.1,.25,1) forwards}
+@keyframes nyKB{from{transform:scale(1)}to{transform:scale(1.06) translateY(1%)}}
+@media (prefers-reduced-motion:reduce){.ny-kb.ny-in-view img{animation:none}}
+.ny-det{margin:6px 0 0;max-width:78ch}
+.ny-det summary{cursor:pointer;font-weight:600;color:var(--violet);padding:8px 0}
+.ny-flt{margin:6px 0 12px}
+.ny-flt .chip small{opacity:.65;margin-left:2px}
+#view .ny-flt .chip[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--violet-ink)}
+#view .ny-flt .chip[aria-pressed="true"] small{color:inherit;opacity:.75}
+.ny-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:860px}
+.ny-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
+.ny-list li[hidden]{display:none}
+.ny-num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px dashed #ff6fa0;color:#ff6fa0;font:700 14px var(--ui)}
+.ny-list p{margin:0;font-size:15.5px;line-height:1.55}
+.ny-m{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:3px!important}
+.ny-m time{font:700 12.5px var(--type);color:var(--ink2)}
+.ny-tg{font:700 11px var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink2)}
+.ny-tg.t-depart{color:var(--violet)}.ny-tg.t-nefs{color:#7DB8FF}.ny-tg.t-terre{color:#5EE0D0}.ny-tg.t-ciel{color:#A99BFF}.ny-tg.t-sante{color:#7BE495}.ny-tg.t-hommage{color:#ff6fa0}.ny-tg.t-politique{color:#E8875B}
+@media (prefers-reduced-motion:reduce){.ny-step{stroke-dashoffset:0}.ny-pt{opacity:1}.ny-in-view *{animation:none!important}}
+@media (max-width:560px){.ny-list li{grid-template-columns:34px minmax(0,1fr);gap:9px}.ny-num{width:30px;height:30px;font-size:12.5px}}
+
+.vz{margin:20px 0 10px;padding:18px 18px 14px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 3%,var(--sheet)),var(--sheet));max-width:860px;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent) inset}
+.vz-h{display:flex;flex-direction:column;gap:2px;margin:0 0 14px}
+.vz-k{font:700 11px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+.vz-h h4{margin:0;font:500 clamp(19px,2.6vw,23px)/1.2 var(--disp);color:var(--ink);letter-spacing:-.01em}
+.vz figcaption{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink2);max-width:70ch}
+/* gantt */
+.gt{position:relative}
+.gt-rows{position:relative;display:grid;gap:10px}
+.gt-row,.gt-axis{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:14px;align-items:center}
+.gt-lab{display:flex;gap:10px;align-items:center;min-width:0}
+.gt-lab b{display:block;font-size:15px;color:var(--ink)}
+.gt-lab small{display:block;font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.gt-num{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 12.5px var(--ui);background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent)}
+.gt-track{position:relative;height:26px;border-radius:8px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink2) 14%,transparent) 0 1px,transparent 1px calc(100%/7))}
+.gt-bar{position:absolute;top:5px;bottom:5px;border-radius:6px;background:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent);transform-origin:left;transform:scaleX(var(--sx,1));transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.gt-n .gt-bar{background:repeating-linear-gradient(135deg,var(--c) 0 5px,color-mix(in srgb,var(--c) 55%,transparent) 5px 9px)}
+.gt-l{--c:var(--violet)}.gt-t{--c:#E8875B}.gt-w{--c:#e8618c}.gt-n{--c:#ff6fa0}
+.gt-cut{position:absolute;top:-6px;bottom:-6px;left:calc(15rem + 14px + (100% - 15rem - 14px)*var(--x)/100);border-left:2px dashed color-mix(in srgb,var(--ink) 55%,transparent)}
+.gt-cut span{position:absolute;right:8px;top:-2px;font:600 11.5px/1.3 var(--ui);color:var(--ink2);text-align:right;white-space:nowrap}
+.gt-axis{margin-top:6px}
+.gt-ticks{position:relative;height:18px}
+.gt-ticks span{position:absolute;transform:translateX(-50%);font:600 11.5px var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums}
+.gt-ticks span:first-child{transform:none}.gt-ticks span:last-child{transform:translateX(-100%)}
+@media (max-width:640px){.gt-row,.gt-axis{grid-template-columns:minmax(0,1fr);gap:6px}.gt-axis .gt-lab{display:none}
+ .gt-cut{left:calc(100%*var(--x)/100);top:auto;bottom:-6px;height:0}.gt-cut span{display:none}
+ .gt-ticks span:nth-child(even){display:none}}
+/* step chart */
+.sc{padding-left:34px}
+.sc-plot{position:relative;aspect-ratio:2.3/1;min-height:220px}
+.sc-gl{position:absolute;left:0;right:0;border-top:1px solid color-mix(in srgb,var(--ink2) 16%,transparent)}
+.sc-gl em{position:absolute;right:calc(100% + 8px);top:-8px;font:600 11.5px var(--ui);font-style:normal;color:var(--ink2);font-variant-numeric:tabular-nums}
+.sc-closed{position:absolute;top:0;bottom:0;border-radius:10px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink2) 10%,transparent) 0 6px,transparent 6px 12px);display:grid;place-items:end center;padding-bottom:8px}
+.sc-closed span{font:600 11.5px var(--ui);color:var(--ink2);text-align:center;padding:4px;background:var(--sheet);border-radius:6px}
+.sc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sc-line{fill:none;stroke:var(--violet);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ny-in-view .sc-line{animation:nyDraw 2.4s cubic-bezier(.4,0,.2,1) forwards}
+.sc-pt{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:0;background:none;cursor:pointer;opacity:0;font:inherit;color:inherit}
+.ny-in-view .sc-pt{animation:nyFade .4s ease-out forwards;animation-delay:calc(var(--i)*.28s + .2s)}
+.sc-pt i{position:absolute;left:8px;top:8px;width:14px;height:14px;border-radius:50%;background:#ff6fa0;box-shadow:0 0 0 3px var(--sheet),0 0 12px rgba(255,111,160,.7)}
+.sc-w i{background:#e8618c;opacity:.8}
+.sc-pt b{position:absolute;font:700 15px var(--ui);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc-tr b{left:24px;bottom:21px}.sc-br b{left:24px;top:21px}.sc-tl b{right:24px;bottom:21px}.sc-bl b{right:24px;top:19px}
+.sc-tip{position:absolute;z-index:5;bottom:32px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(220px,60vw);padding:8px 10px;border-radius:10px;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:13px;line-height:1.4;color:var(--ink);text-align:left;opacity:0;pointer-events:none;transition:opacity .15s}
+.sc-tip time{display:block;font:700 11px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin-bottom:2px}
+.sc-pt:hover .sc-tip,.sc-pt:focus-visible .sc-tip,.sc-pt.on .sc-tip{opacity:1}
+.sc-pt:nth-last-child(-n+2) .sc-tip{left:auto;right:-8px;transform:none}
+.sc-pt:nth-child(-n+4) .sc-tip{left:-8px;transform:none}
+.sc-pt:focus-visible i{outline:2px solid var(--violet);outline-offset:3px}
+.sc-x{position:relative;height:22px;margin-top:8px}
+.sc-x span{position:absolute;transform:translateX(-50%);font:600 11.5px var(--ui);color:var(--ink2);white-space:nowrap}
+.sc-x span:first-child{transform:none}.sc-x span:last-child{transform:translateX(-100%)}
+.sc-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px;color:var(--ink2)}
+.sc-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.k-w{background:#e8618c;opacity:.8}.k-n{background:#ff6fa0}
+.sc-hint{margin-left:auto;font-style:italic}
+@media (max-width:640px){.sc-plot{aspect-ratio:1.25/1}.sc-x span:nth-child(even){display:none}.sc-hint{margin-left:0}}
+/* ring */
+.rg{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}
+.rg-dial{position:relative;width:100%;max-width:300px;margin:0 auto}
+.rg-dial svg{display:block;width:100%;height:auto}
+.rg-o{fill:none;stroke:color-mix(in srgb,var(--ink2) 25%,transparent)}
+.rg-t{stroke:color-mix(in srgb,var(--ink2) 45%,transparent);stroke-width:.6}.rg-t.M{stroke:var(--ink2);stroke-width:1}
+.rg-a{fill:color-mix(in srgb,var(--k) 42%,var(--sheet));stroke:color-mix(in srgb,var(--k) 80%,transparent);stroke-width:.6}
+.ny-in-view .rg-a{animation:rgOn 7s linear infinite;animation-delay:calc(var(--i)*.7s)}
+@keyframes rgOn{0%,10%{fill:var(--k);filter:drop-shadow(0 0 5px var(--k))}14%,100%{fill:color-mix(in srgb,var(--k) 42%,var(--sheet));filter:none}}
+.rg-c{fill:color-mix(in srgb,var(--ink) 3%,var(--paper));stroke:var(--line)}
+.rg-mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rg-mid b{font:500 clamp(30px,6vw,40px)/1 var(--disp);color:var(--ink)}
+.rg-mid span{font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:4px}
+.rg-facts{margin:0;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rg-facts dt i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--k)}
+.rg-ks{--k:#A99BFF}.rg-kv{--k:var(--violet)}.rg-kr{--k:#5EE0D0}
+.rg-s{--k:#A99BFF}.rg-v{--k:var(--violet)}.rg-r{--k:#5EE0D0}
+.rg-facts div{padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.rg-facts dt{font:700 11px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.rg-facts dd{margin:2px 0 0;font:500 21px/1.25 var(--disp);color:var(--ink)}
+.rg-facts small{display:block;font:500 13px var(--ui);color:var(--ink2);margin-top:2px}
+.rg-hl{border-color:color-mix(in srgb,var(--violet) 60%,transparent)!important;background:var(--violet-soft)!important}
+.rg-hl dt{color:var(--violet)}
+@media (max-width:640px){.rg{grid-template-columns:minmax(0,1fr)}.rg-facts dd{font-size:18px}.rg-dial{max-width:240px}}
+/* core */
+.co{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:center}
+.co-art{position:relative;width:100%;max-width:320px;margin:0 auto}
+.co-art svg{display:block;width:100%;height:auto}
+.co-sh{fill:none;stroke:color-mix(in srgb,#7DB8FF 35%,transparent);stroke-width:6;filter:blur(3px)}
+.co-surf{fill:color-mix(in srgb,#7DB8FF 22%,var(--sheet));stroke:color-mix(in srgb,#7DB8FF 60%,transparent);stroke-width:1}
+.co-rim{fill:none;stroke:color-mix(in srgb,#7DB8FF 70%,transparent);stroke-width:2}
+.co-meta{fill:#ff6fa0}
+.ny-in-view .co-meta{animation:coPulse 3.5s ease-in-out infinite;transform-origin:200px 200px}
+@keyframes coPulse{50%{transform:scale(1.06)}}
+.co-tag{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);color:var(--ink);font:700 12.5px var(--ui);box-shadow:0 0 0 1.5px var(--ink2)}
+.co-tag.t3{background:#fffbe9;color:#1A1405;box-shadow:0 0 0 2px #ff6fa0}
+.co-leg{margin:0 0 14px;padding:0;list-style:none;counter-reset:c;display:grid;gap:8px}
+.co-leg li{counter-increment:c;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px}
+.co-leg li:before{content:counter(c);grid-row:span 2;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 12.5px var(--ui);box-shadow:0 0 0 1.5px var(--ink2);color:var(--ink)}
+.co-leg li.co-lm:before{background:#ff6fa0;color:#3a0a1c;box-shadow:none}
+.co-leg li:nth-child(3):before{background:#fffbe9;color:#1A1405;box-shadow:0 0 0 2px #ff6fa0}
+.co-leg b{font-size:15px;color:var(--ink)}.co-leg span{font-size:13px;line-height:1.45;color:var(--ink2)}
+.co-zoom{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.co-zh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.co-zh b{font-size:13.5px;color:var(--ink)}
+.co-btn{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+.co-btn button{font:600 12.5px var(--ui);color:var(--ink2);background:none;border:0;border-radius:999px;padding:5px 10px;cursor:pointer}
+.co-btn button[aria-pressed="true"]{background:var(--violet);color:var(--violet-ink)}
+.co-btn button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.co-band{display:flex;height:46px;border-radius:10px;overflow:hidden;font:700 11px var(--ui);letter-spacing:.04em;text-transform:uppercase}
+.co-band span{display:grid;place-items:center;text-align:center;padding:0 6px;transition:flex-basis .7s cubic-bezier(.3,.7,.2,1);min-width:0;overflow:hidden;white-space:nowrap}
+.cb-s{flex:0 0 38%;background:linear-gradient(90deg,#f4d58f,#fffbe9);color:#3a2a08}
+.cb-m{flex:0 0 22%;background:repeating-linear-gradient(135deg,#ff6fa0 0 6px,#ff8fb8 6px 12px);color:#3a0a1c}
+.cb-l{flex:1 1 auto;background:linear-gradient(90deg,#ffcf6e,#e0822e);color:#3a1a05}
+.co-band[data-st="hot"] .cb-s{flex-basis:26%}.co-band[data-st="hot"] .cb-m{flex-basis:8%}
+.co-band[data-st="cold"] .cb-s{flex-basis:52%}.co-band[data-st="cold"] .cb-m{flex-basis:8%}
+.co-band[data-st="hot"] .cb-m,.co-band[data-st="cold"] .cb-m{color:transparent}
+.co-note{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--ink2)}
+@media (max-width:640px){.co{grid-template-columns:minmax(0,1fr)}.co-art{max-width:240px}.co-band{font-size:9.5px}}
+/* star map */
+.sm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
+.sm-map{position:relative;aspect-ratio:1/0.8;overflow:hidden;border-radius:14px;background:radial-gradient(60% 60% at 50% 70%,color-mix(in srgb,#7DB8FF 7%,transparent),transparent 70%),radial-gradient(1px 1px at 12% 18%,var(--ink2),transparent),radial-gradient(1px 1px at 78% 12%,var(--ink2),transparent),radial-gradient(1px 1px at 88% 52%,var(--ink2),transparent),radial-gradient(1px 1px at 30% 40%,var(--ink2),transparent),radial-gradient(1px 1px at 64% 32%,var(--ink2),transparent),radial-gradient(1px 1px at 8% 82%,var(--ink2),transparent)}
+.sm-map svg{position:absolute;inset:0;width:100%;height:100%}
+.sm-ring{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed color-mix(in srgb,var(--ink2) 30%,transparent)}
+.sm-ring em{position:absolute;left:100%;top:50%;transform:translate(-50%,-50%);font:600 10.5px var(--ui);font-style:normal;color:var(--ink2);background:var(--sheet);padding:0 4px}
+.sm-l{stroke-width:1.5;stroke-dasharray:5 5}
+.sm-liu{stroke:var(--s-H)}.sm-lop{stroke:#ff6fa0}.sm-lhd{stroke:var(--s-E)}
+.sm-st,.sm-sun{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
+.sm-st i,.sm-sun i{display:block;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent),0 0 14px var(--c)}
+.sm-sun{--c:#FFD27A}.sm-sun i{width:16px;height:16px}
+.sm-st b,.sm-sun b{position:absolute;top:16px;font:700 12px var(--ui);color:var(--ink);white-space:nowrap}
+.sm-iu{--c:var(--s-H)}.sm-op{--c:#ff6fa0}.sm-hd{--c:var(--s-E)}
+.sm-st.sm-op b{top:auto;bottom:16px}.sm-st.sm-hd b{top:auto;bottom:16px}.sm-st.sm-iu b{left:-4px}
+.sm-leg{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.sm-leg li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.sm-leg i{width:12px;height:12px;margin-top:4px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.sm-leg b{display:block;font-size:14.5px;color:var(--ink)}.sm-leg span{display:block;font-size:13px;line-height:1.45;color:var(--ink2)}
+.sm-ring em{white-space:nowrap}
+@media (max-width:640px){.sm{grid-template-columns:minmax(0,1fr)}.sm-ring:nth-of-type(odd) em{display:none}.sm-st b,.sm-sun b{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.sc-line{stroke-dashoffset:0}.sc-pt{opacity:1}}
+
+.co-cv,.co-3t,.co-drag{display:none}
+.co-art.is3d svg,.co-art.is3d .co-tag{display:none}
+.co-art.is3d{max-width:380px;aspect-ratio:1}
+.co-art.is3d .co-cv{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.co-art.is3d .co-cv:active{cursor:grabbing}
+.co-art.is3d .co-3t{display:grid;position:absolute;left:0;top:0;place-items:center;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--paper);color:var(--ink);font:700 12.5px var(--ui);box-shadow:0 0 0 1.5px var(--ink2),0 2px 8px rgba(0,0,0,.4);pointer-events:none;will-change:transform}
+.co-art.is3d .co-3t.t3{background:#fffbe9;color:#1A1405;box-shadow:0 0 0 2px #ff6fa0,0 2px 8px rgba(0,0,0,.4)}
+.co-art.is3d .co-drag{display:block;position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font:600 11.5px var(--ui);color:var(--ink2);white-space:nowrap;opacity:.8;pointer-events:none}
+@media (max-width:640px){.co-art.is3d{max-width:320px}}
+
+.sm-cv,.sm-lb,.sm-drag{display:none}
+.sm-map.is3d>*:not(.sm-cv):not(.sm-lb):not(.sm-drag){display:none}
+.sm:has(.is3d){grid-template-columns:minmax(0,1fr)}
+.sm:has(.is3d) .sm-leg{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.sm-map.is3d{aspect-ratio:16/9;background:radial-gradient(70% 70% at 50% 55%,color-mix(in srgb,#7DB8FF 8%,transparent),transparent 75%)}
+.sm-map.is3d .sm-cv{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.sm-map.is3d .sm-cv:active{cursor:grabbing}
+.sm-map.is3d .sm-lb{display:block;position:absolute;inset:0;pointer-events:none}
+.sm-map.is3d .sm-drag{display:block;position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font:600 11.5px var(--ui);color:var(--ink2);opacity:.8;pointer-events:none;white-space:nowrap}
+.s3l{position:absolute;left:0;top:0;font:700 12.5px var(--ui);color:var(--ink);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.8);will-change:transform}
+.s3l small{display:block;font:600 11px var(--ui);color:var(--ink2)}
+.s3l.ctx{font:600 11px var(--ui);color:var(--ink2);opacity:.85}
+.s3l.rng{font:600 10.5px var(--ui);color:var(--ink2);opacity:.7}
+.s3l.k-iu{color:#C9BEFF}.s3l.k-op{color:#ff8fb8}.s3l.k-hd{color:#8ff0e3}.s3l.k-sun{color:#FFD27A}
+@media (max-width:640px){.sm-map.is3d{aspect-ratio:1/1.05}.s3l{font-size:11.5px}.s3l small{display:none}}
+.ny-vbox{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#07071a}
+.ny-vbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.ny-replay{position:absolute;right:12px;bottom:12px;font:600 13px var(--ui);color:var(--ink);background:rgba(10,14,31,.78);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.ny-replay:hover,.ny-replay:focus-visible{background:var(--violet);color:var(--violet-ink);border-color:var(--violet);outline:none}
+#view figure.cz-art:has([src*="img/ny-"]){max-width:860px}
+</style>
+
 <style id="lgsw-css">.lgf{width:24px;height:16px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .rail .lgbtn{display:flex;align-items:center;gap:10px;margin:2px 12px 14px;padding:9px 14px;border:1.5px solid var(--violet);border-radius:12px;color:var(--ink);font:600 15px/1.2 var(--ui);text-decoration:none;background:var(--violet-soft)}
 .rail .lgbtn:hover{background:var(--violet);color:var(--violet-ink)}.rail .lgbtn small{margin-left:auto;font-size:11px;letter-spacing:.06em;opacity:.75}
@@ -2926,6 +3158,7 @@ const nf=n=>n.toLocaleString('fr-FR');
 const tick=()=>new Promise(r=>setTimeout(r,0));
 const store={get(k,d){try{const v=localStorage.getItem('ummo:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ummo:'+k,JSON.stringify(v))}catch(e){}}};
 const I={
+depart:'<path d="M3 20h18"/><path d="M5 9.2c0-1.5 3.1-2.7 7-2.7s7 1.2 7 2.7-3.1 2.3-7 2.3-7-.8-7-2.3z"/><path d="M9 7.2c.4-1.6 1.6-2.7 3-2.7s2.6 1.1 3 2.7"/><path d="M12 14.2v1.6M12 17.6v1.2"/>',
  sigma:'<path d="M18 5H7l6.5 7L7 19h11"/>',
  gloss:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M9 8h6M9 12h6"/>',
  coulisses:'<path d="M3 4h18"/><path d="M5 4c0 6 2 11 5 16M19 4c0 6-2 11-5 16"/><path d="M9 20h6"/>',
@@ -3109,7 +3342,7 @@ function toggleFav(k){S.favs.has(k)?S.favs.delete(k):S.favs.add(k);saveFavs()}
 /* ───────── routeur ───────── */
 const view=$('#view');
 const NAV=[['explore','#/','Explorer','archive'],['histoire','#/histoire','Histoire','book'],['ummo','#/ummo','Oummo','globe'],['search','#/search','Recherche','search']];
-const NAV_RAIL=[['_h','','I · L’affaire'],['histoire','#/histoire','Histoire','book'],['acteurs','#/acteurs','Acteurs','people'],['lieux','#/lieux','Carte des lieux','pin'],['galaxie','#/galaxie','Galaxie des lettres','spark'],['coulisses','#/coulisses','Les coulisses','coulisses'],['_h','','II · Oummo selon les lettres'],['_s','','La planète'],['ummo','#/ummo','Encyclopédie','globe'],['ciel','#/ciel','Le ciel d’Oummo','star'],['journee','#/journee','Une journée','clock'],['_s','','Les êtres'],['bio','#/biologie','Méta-biologie','dna'],['evo','#/evolution','Évolution','evo'],['sante','#/sante','Santé','sante'],['tele','#/telepathie','Télépathie','tele'],['_s','','La société'],['edu','#/education','Éducation','edu'],['couple','#/couple','Couple et sexualité','couple'],['travail','#/travail','Travail et économie','travail'],['justice','#/justice','Justice','justice'],['spirit','#/spiritualite','Spiritualité','soul'],['reseau','#/reseau','La société en réseau','reseau'],['_s','','Les savoirs'],['cosmos','#/cosmologie','Cosmologie','cosmos'],['espt','#/espace-temps','Espace, temps et logique','espt'],['maths','#/maths','Mathématiques','sigma'],['tech','#/technologies','Technologies','chip'],['xanmoo','#/xanmoo','XANMOO','cryst'],['uewa','#/uewa','Vaisseaux','ship'],['_s','','La langue'],['ecriture','#/ecriture','Écriture','glyph'],['mots','#/mots','La fabrique des mots','fab'],['_h','','III · Regards croisés'],['terre','#/terre','La Terre vue d’Oummo','regard'],['regards','#/regards','Vus par les Terriens','regards'],['jesus','#/jesus','Jésus selon les lettres','jesus'],['parapsy','#/parapsy','Parapsychologie','parapsy'],['autres','#/autres-mondes','Autres mondes','planet'],['_h','','Outils'],['fablab','#/fablab','FabLab','fablab'],['explore','#/','Explorer','archive'],['search','#/search','Recherche','search'],['parcours','#/parcours','Parcours','archive'],['faq','#/faq','FAQ','gloss'],['quiz','#/quiz','Vrai ou faux ?','check'],['galerie','#/galerie','Galerie','image'],['gloss','#/glossaire','Glossaire','gloss'],['labo','#/labo','Laboratoire du style','lab'],['_h','','Divers'],['maj','#/maj','Mises à jour','clock']];
+const NAV_RAIL=[['_h','','I · L’affaire'],['histoire','#/histoire','Histoire','book'],['acteurs','#/acteurs','Acteurs','people'],['lieux','#/lieux','Carte des lieux','pin'],['galaxie','#/galaxie','Galaxie des lettres','spark'],['coulisses','#/coulisses','Les coulisses','coulisses'],['_h','','II · Oummo selon les lettres'],['_s','','La planète'],['ummo','#/ummo','Encyclopédie','globe'],['ciel','#/ciel','Le ciel d’Oummo','star'],['journee','#/journee','Une journée','clock'],['_s','','Les êtres'],['bio','#/biologie','Méta-biologie','dna'],['evo','#/evolution','Évolution','evo'],['sante','#/sante','Santé','sante'],['tele','#/telepathie','Télépathie','tele'],['_s','','La société'],['edu','#/education','Éducation','edu'],['couple','#/couple','Couple et sexualité','couple'],['travail','#/travail','Travail et économie','travail'],['justice','#/justice','Justice','justice'],['spirit','#/spiritualite','Spiritualité','soul'],['reseau','#/reseau','La société en réseau','reseau'],['_s','','Les savoirs'],['cosmos','#/cosmologie','Cosmologie','cosmos'],['espt','#/espace-temps','Espace, temps et logique','espt'],['maths','#/maths','Mathématiques','sigma'],['tech','#/technologies','Technologies','chip'],['xanmoo','#/xanmoo','XANMOO','cryst'],['uewa','#/uewa','Vaisseaux','ship'],['_s','','La langue'],['ecriture','#/ecriture','Écriture','glyph'],['mots','#/mots','La fabrique des mots','fab'],['_h','','III · Regards croisés'],['terre','#/terre','La Terre vue d’Oummo','regard'],['regards','#/regards','Vus par les Terriens','regards'],['jesus','#/jesus','Jésus selon les lettres','jesus'],['parapsy','#/parapsy','Parapsychologie','parapsy'],['autres','#/autres-mondes','Autres mondes','planet'],['depart','#/depart','Le grand départ','depart'],['_h','','Outils'],['fablab','#/fablab','FabLab','fablab'],['explore','#/','Explorer','archive'],['search','#/search','Recherche','search'],['parcours','#/parcours','Parcours','archive'],['faq','#/faq','FAQ','gloss'],['quiz','#/quiz','Vrai ou faux ?','check'],['galerie','#/galerie','Galerie','image'],['gloss','#/glossaire','Glossaire','gloss'],['labo','#/labo','Laboratoire du style','lab'],['_h','','Divers'],['maj','#/maj','Mises à jour','clock']];
 function drawNav(){
   $('#bnav').innerHTML=NAV.map(([k,h,l,i])=>`<a href="${h}" data-nav="${k}">${ic(i)}<span>${l}</span></a>`).join('')+`<button class="bmore" data-act="more" data-nav="more" aria-haspopup="dialog">${ic('more')}<span>Plus</span></button>`;
   $('#railnav').innerHTML=railHTML();
@@ -3638,6 +3871,7 @@ function route(){
   else if(parts[0]==='evolution')viewEvolution();
   else if(parts[0]==='mots')viewMots();
   else if(parts[0]==='autres-mondes')viewAutres();
+  else if(parts[0]==='depart')viewDepart();
   else if(parts[0]==='spiritualite')viewSpirit();else if(parts[0]==='reseau')viewReseau();else if(parts[0]==='lieux')viewLieux();else if(parts[0]==='telepathie')viewTelepathie();else if(parts[0]==='education')viewEducation();else if(parts[0]==='sante')viewSante();else if(parts[0]==='justice')viewJustice();else if(parts[0]==='travail')viewTravail();else if(parts[0]==='terre')viewTerre();else if(parts[0]==='jesus')viewJesus();else if(parts[0]==='parapsy')viewParapsy();else if(parts[0]==='couple')viewSexualite();else if(parts[0]==='coulisses')viewCoulisses();else if(parts[0]==='regards')viewRegards();else if(parts[0]==='espace-temps')viewEspaceTemps();
   else if(parts[0]==='themes')viewThemes();else if(parts[0]==='glossaire')viewGlossaire(decodeURIComponent(parts[1]||''));
   else if(parts[0]==='search')viewSearch(P.get('q'));
@@ -3676,8 +3910,9 @@ function matchDoc(d,skipYear){
   return true;
 }
 let YMIN=1964,YMAX=2020;
-const SITE_MAJ='2026-11-17';
+const SITE_MAJ='2026-11-30';
 const MAJ_LOG=[
+ ['2026-11-30','Nouveau chapitre « Le grand départ (2025-2026) » dans Regards croisés : le départ des expéditionnaires d’après les derniers tweets, de l’annonce de décembre 2024 au « Tous partis » du 26 mars 2026, avec vidéos, schémas et une Terre en 3D.','#/depart'],
  ['2026-11-26','Nouveau dans les Outils : le FabLab, un laboratoire de petits outils interactifs. Premier outil : « La nuit du 28 mars 1950 », le vrai ciel au-dessus de La Javie, avec l’apparition des trois nefs et la direction d’IUMMA ; l’OummoTron y est aussi.','#/fablab'],
  ['2026-11-25','Le film « Expédition Oummo » : trois minutes, du signal capté sur Oummo à l’atterrissage du 28 mars 1950 près de Digne, en passant par la traversée de l’UWAAM ; à voir en tête de l’accueil.',null],
  ['2026-11-21','Recherche : un nouveau filtre « Le site » cherche aussi dans les chapitres, les fiches, la FAQ et le glossaire du site, et plus seulement dans les lettres ; un clic ouvre le chapitre à la bonne section.','#/search'],
@@ -10511,6 +10746,325 @@ function amValleyHTML(){
 function amCommonHTML(){const rows=[['Ce qui est commun',['Une structure somatique similaire chez les êtres rationnels de toutes les planètes habitées',[287,81]],['Une structure mentale similaire',[592]],['Les mêmes lois de structuration biologique',[491]]],['Ce qui varie',['La stature',[592]],['La couleur et la nature de l’épiderme',[592]],['Des organes plus ou moins développés',[592]],['La circonférence crânienne et la surface de l’encéphale',[592]],['La richesse des espèces vivantes et des sous-espèces de chaque planète',[491]]]];
   return rows.map(r=>`<div class="am-cm"><h4>${r[0]}</h4><ul>${r.slice(1).map(([t,ps])=>`<li>${esc(t)} ${ps.map(citeLink).join(' ')}</li>`).join('')}</ul></div>`).join('')}
 const amFilterHTML=()=>`<div class="chips am-filter" role="group" aria-label="Filtrer par type de source">${[['tout','Toutes les sources'],['D','Lettres'],['H','Conversations'],['NR','Lettres tardives'],['W','Tweets'],['E','Documents externes']].map(([k,l])=>`<button class="chip" data-amf="${k}" aria-pressed="${AMF.s===k}">${l}</button>`).join('')}</div>`;
+const DEP_H=[
+`<header class="chaphead"><p class="kicker">Chapitre</p>
+<h1>${chIc('depart')}Le grand départ <span class="ny-yr">2025-2026</span></h1>
+<p class="lede">Fin 2024, le compte X qui parlait au nom des expéditionnaires d’Oummo annonce leur départ, puis ferme. En mai 2025, il rouvre pour un dernier récit : dix mois de messages, depuis 78 expéditionnaires encore sur Terre jusqu’au « Tous partis » du 26 mars 2026. Ce chapitre raconte ce départ tel que ces messages le décrivent, et le compare à ce que disent les lettres et les tweets plus anciens.</p></header>
+<p class="cz-how"><b>Sources.</b> Ces 33 messages, numérotés OAY2025-0 à OAY2025-32, ne sont pas dans le PDF de la compilation, arrêté le 21 avril 2025. L’équipe qui l’édite les a ajoutés à la <a href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">page en ligne du dossier W2</a> sur ummo-ciencias.org, avec ses traductions et ses notes ; les originaux sont en anglais et sont résumés ici en français. Les relevés du compteur et les anomalies du compte viennent d’<a href="https://www.ummowiki.fr/index.php/Tweets_NOAY_2025/2026" target="_blank" rel="noopener">UmmoWiki</a>, qui indique un rattachement provisoire à la « source U » depuis le 8 juin 2025. Sur ce site, les lettres passent avant les tweets : chaque fait porte sa pastille, <span class="am-b am-s-N">Tweets 2025</span> pour ces messages, <span class="am-b am-s-K">UmmoWiki</span> pour les relevés du wiki, <span class="am-b am-s-W">Tweets</span> pour les tweets compilés, <span class="am-b am-s-D">Lettre</span> pour les lettres. L’enquête sur les auteurs est dans <a class="gx chl" href="#/coulisses"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18"/><path d="M5 4c0 6 2 11 5 16M19 4c0 6-2 11-5 16"/><path d="M9 20h6"/></svg>Les coulisses du dossier</a>.</p>
+<div class="tc-stats am-stats">
+<div><b>240</b><span>Oummites sur Terre au plus fort, selon les tweets de 2018 <a class="am-b am-s-W" href="#/d/W2?p=1568">Tweets 2018</a> <a class="cite" href="#/d/W2?p=1568">W2 p.1568</a></span></div>
+<div><b>18 déc. 2024</b><span>« nous nous préparons à partir » <a class="am-b am-s-W" href="#/d/W2?p=1652">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1652">W2 p.1652</a></span></div>
+<div><b>78</b><span>expéditionnaires encore sur Terre le 20 mai 2025 <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-1</a></span></div>
+<div><b>26 mars 2026</b><span>« Tous partis » <a class="am-b am-s-K" href="https://www.ummowiki.fr/index.php/Tweets_NOAY_2025/2026" target="_blank" rel="noopener" title="Relevé d’UmmoWiki">UmmoWiki</a> <a class="cite cite-n" href="https://www.ummowiki.fr/index.php/Tweets_NOAY_2025/2026" target="_blank" rel="noopener">statut</a></span></div></div>
+<figure class="cz-art ny-vid"><div class="ny-vbox"><video muted playsinline preload="metadata" poster="img/ny-depart-poster.webp" src="img/ny-depart.mp4" width="1280" height="720" aria-label="Deux lumières s’élèvent au-dessus de l’Antarctique au crépuscule et disparaissent ; la lueur sous la glace s’éteint"></video><button type="button" class="ny-replay" hidden>↻ Revoir</button></div><figcaption>Interprétation d’artiste. Le dernier départ, 26 mars 2026 : deux lumières quittent l’Antarctique et la lueur du refuge s’éteint. La forme des vaisseaux venus de HD 165341 n’est décrite nulle part.</figcaption></figure>
+<nav class="chips cz-toc ny-toc" aria-label="Sommaire du chapitre"><a class="chip" href="#ny-1"><b>1</b>D’où viennent ces messages</a><a class="chip" href="#ny-2"><b>2</b>Dix mois de départ</a><a class="chip" href="#ny-3"><b>3</b>Les nefs du retour</a><a class="chip" href="#ny-4"><b>4</b>Le refuge sous la glace</a><a class="chip" href="#ny-5"><b>5</b>Ce qu’ils disent laisser</a><a class="chip" href="#ny-6"><b>6</b>Les voisins du ciel</a><a class="chip" href="#ny-7"><b>7</b>NIEÆBOO 122</a><a class="chip" href="#ny-8"><b>8</b>Une piste médicale</a><a class="chip" href="#ny-9"><b>9</b>Les messages politiques</a><a class="chip" href="#ny-10"><b>10</b>Après « Tous partis »</a><a class="chip" href="#ny-11"><b>11</b>Les 33 messages</a></nav>
+
+`,
+`<section class="cz-sec" id="ny-1"><h2><span class="n">1</span>D’où viennent ces messages</h2>
+<p class="cz-idea"><b>L’idée en une phrase.</b> Le récit du départ commence dans la compilation, avec les tweets d’OYAGAA AYOO YISSAA, et s’achève hors d’elle, sur le même compte rouvert.</p>
+<ul class="cz-facts">
+<li>De 2015 à 2024, le compte OYAGAA AYOO YISSAA publie des réponses et tient un compteur des expéditionnaires par continent. En décembre 2024, il affiche 198 personnes <a class="am-b am-s-W" href="#/d/W2?p=1652">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1652">W2 p.1652</a></li>
+<li>Le 18 décembre 2024, sa biographie change : leurs demandes privées ont été « entendues et exaucées », leur présence n’est plus requise « ni désirée par vos nations » ; « nous nous préparons à partir » <a class="am-b am-s-W" href="#/d/W2?p=1652">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1652">W2 p.1652</a></li>
+<li>Les éditeurs de la compilation lisent les dernières images du profil comme des portraits de <a class="chip ac-inl" href="#/acteur/adaa66"><span class="ac-av t-U">A6</span>ADAA 66</a> et de <a class="chip ac-inl" href="#/acteur/yu1"><span class="ac-av t-U">Y1</span>YU 1</a>, morts sur Terre, dont les corps auraient enfin été rendus <a class="am-b am-s-W" href="#/d/W2?p=1654">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1654">W2 p.1654</a> Le compte ferme le 31 décembre 2024 <a class="am-b am-s-W" href="#/d/W2?p=1654">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1654">W2 p.1654</a></li>
+<li>Le 3 mai 2025, le compte reprend vie avec un nouvel avatar. Le 18 mai, il affiche 78 expéditionnaires : 36 en Antarctique, 18 en Amérique du Nord, 12 en Amérique du Sud et 12 en Europe <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-0</a></li>
+<li>Pourquoi rouvrir ? Pour empêcher qu’un tiers reprenne le compte en se faisant passer pour eux, comme pour l’autre compte fermé. Pas de reprise des échanges : l’observation de la Terre continue depuis l’orbite <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-2</a></li>
+<li>Pourquoi le silence des anciens correspondants ? Presque tous les premiers destinataires sont morts ; leurs descendants préfèrent se taire, certains par crainte pour leur famille <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-3</a></li></ul>
+<div class="vt-echo"><b>Ce qu’en disent les lettres.</b> Ce n’est pas le premier départ annoncé : en octobre 1973, la lettre D170-1 annonçait déjà que tous les Oummites quitteraient la Terre, et les lettres reprirent ensuite <a class="am-b am-s-D" href="#/d/D170-1?p=693">Lettre 1973</a> <a class="cite" href="#/d/D170-1?p=693">D170-1 p.693</a></div>
+<figure class="vz ny-fig"><header class="vz-h"><span class="vz-k">Schéma</span><h4>Quatre étages de sources</h4></header>
+<div class="gt"><div class="gt-rows"><div class="gt-row gt-l"><div class="gt-lab"><span class="gt-num">1</span><div><b>Les lettres</b><small>1965 – 1993 · dans la compilation · source de référence</small></div></div>
+<div class="gt-track"><span class="gt-bar" style="left:7.14%;width:41.29%"></span></div></div><div class="gt-row gt-t"><div class="gt-lab"><span class="gt-num">2</span><div><b>Les lettres tardives</b><small>2003 – 2014 · dans la compilation</small></div></div>
+<div class="gt-track"><span class="gt-bar" style="left:61.43%;width:17.00%"></span></div></div><div class="gt-row gt-w"><div class="gt-lab"><span class="gt-num">3</span><div><b>Les tweets compilés</b><small>2012 – 2024 · dossiers W1 à W5 de la compilation</small></div></div>
+<div class="gt-track"><span class="gt-bar" style="left:74.29%;width:18.57%"></span></div></div><div class="gt-row gt-n"><div class="gt-lab"><span class="gt-num">4</span><div><b>Les tweets de 2025-2026</b><small>2025 – 2026 · ajoutés en ligne par Ummo-ciencias · hors PDF</small></div></div>
+<div class="gt-track"><span class="gt-bar" style="left:93.36%;width:1.40%"></span></div></div><div class="gt-cut" style="--x:93.286"><span>fin du PDF de la compilation<br>21 avril 2025</span></div></div>
+<div class="gt-axis"><div class="gt-lab"></div><div class="gt-ticks"><span style="left:0.00%">1960</span><span style="left:14.29%">1970</span><span style="left:28.57%">1980</span><span style="left:42.86%">1990</span><span style="left:57.14%">2000</span><span style="left:71.43%">2010</span><span style="left:85.71%">2020</span><span style="left:100.00%">2030</span></div></div></div>
+<figcaption>Plus on descend, plus la source est récente et moins elle a été vérifiée. Ce chapitre repose sur le quatrième étage : les messages publiés après la fin de la compilation.</figcaption></figure>
+<div class="vt-gap"><b>Comment lire ces messages.</b> Quatre questions avant de retenir un fait : qui publie, et peut-on le vérifier ? Le fait est-il dans la compilation, sur la page en ligne d’Ummo-ciencias ou seulement sur un wiki ? Recoupe-t-il une lettre ? Le message répond-il à une question qui lui souffle déjà la réponse ?</div>
+</section>
+
+`,
+`<section class="cz-sec" id="ny-2"><h2><span class="n">2</span>Dix mois de départ</h2>
+<p class="cz-idea"><b>L’idée en une phrase.</b> Les messages donnent des chiffres précis et cohérents entre eux : 78 en mai, 36 fin juin, 26 en octobre, 18 le 20 mars, puis plus personne.</p>
+<figure class="vz ny-fig"><header class="vz-h"><span class="vz-k">Courbe</span><h4>Combien restent sur Terre</h4></header>
+<div class="sc"><div class="sc-plot"><span class="sc-gl" style="top:100.00%"><em>0</em></span><span class="sc-gl" style="top:77.27%"><em>50</em></span><span class="sc-gl" style="top:54.55%"><em>100</em></span><span class="sc-gl" style="top:31.82%"><em>150</em></span><span class="sc-gl" style="top:9.09%"><em>200</em></span>
+<div class="sc-closed" style="left:6.06%;width:22.73%"><span>compte fermé</span></div>
+<svg class="sc-svg" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="scg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--violet)" stop-opacity=".32"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></linearGradient></defs>
+<path d="M15.2 10.00 H42.4 V56.36 H342.4 V64.55 H415.2 V75.45 H424.2 V83.64 H618.2 V88.18 H948.5 V91.82 H960.6 V100.00 H960.6 V100 H15.2 Z" fill="url(#scg)"/><path class="sc-line" d="M15.2 10.00 H42.4 V56.36 H342.4 V64.55 H415.2 V75.45 H424.2 V83.64 H618.2 V88.18 H948.5 V91.82 H960.6 V100.00" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+<button type="button" class="sc-pt sc-w sc-tr" style="left:1.52%;top:10.00%;--i:0" aria-label="8 déc. 2024 : 198"><i></i><b>198</b><span class="sc-tip"><time>8 déc. 2024</time>198 expéditionnaires, dernier relevé avant l’annonce du départ</span></button><button type="button" class="sc-pt sc-w sc-tr" style="left:4.24%;top:56.36%;--i:1" aria-label="22 déc. 2024 : 96"><i></i><b>96</b><span class="sc-tip"><time>22 déc. 2024</time>96 : la moitié est déjà partie</span></button><button type="button" class="sc-pt sc-n sc-tr" style="left:34.24%;top:64.55%;--i:2" aria-label="20 mai 2025 : 78"><i></i><b>78</b><span class="sc-tip"><time>20 mai 2025</time>78 au moment où le compte rouvre</span></button><button type="button" class="sc-pt sc-n sc-tr" style="left:41.52%;top:75.45%;--i:3" aria-label="26 juin 2025 : 54"><i></i><b>54</b><span class="sc-tip"><time>26 juin 2025</time>24 partent : il en reste 54</span></button><button type="button" class="sc-pt sc-n sc-br" style="left:42.42%;top:83.64%;--i:4" aria-label="30 juin 2025 : 36"><i></i><b>36</b><span class="sc-tip"><time>30 juin 2025</time>18 de plus partent : il en reste 36</span></button><button type="button" class="sc-pt sc-n sc-tr" style="left:61.82%;top:88.18%;--i:5" aria-label="octobre 2025 : 26"><i></i><b>26</b><span class="sc-tip"><time>octobre 2025</time>16 membres de l’expédition et 10 d’équipage</span></button><button type="button" class="sc-pt sc-n sc-tl" style="left:94.85%;top:91.82%;--i:6" aria-label="20 mars 2026 : 18"><i></i><b>18</b><span class="sc-tip"><time>20 mars 2026</time>8 partent sur des vaisseaux de HD 165341</span></button><button type="button" class="sc-pt sc-n sc-bl" style="left:96.06%;top:100.00%;--i:7" aria-label="26 mars 2026 : 0"><i></i><b>0</b><span class="sc-tip"><time>26 mars 2026</time>« Tous partis »</span></button></div><div class="sc-x"><span style="left:0.00%">déc. 2024</span><span style="left:18.18%">mars</span><span style="left:36.36%">juin</span><span style="left:54.55%">sept.</span><span style="left:72.73%">déc.</span><span style="left:90.91%">mars 2026</span></div></div>
+<div class="sc-key"><span><i class="k-w"></i>Tweets compilés (W2)</span><span><i class="k-n"></i>Tweets 2025-2026</span><span class="sc-hint">Touchez un point pour le détail</span></div>
+<figcaption>Les chiffres sont ceux que le compte affiche ou annonce. En octobre 2025, le total est déduit du message de septembre.</figcaption></figure>
+<figure class="cz-art ny-kb"><div class="ny-kbw"><img src="img/ny-nefs.webp" alt="Six nefs en forme de disque, sombres et sans lumière, à différentes distances au-dessus de la banquise antarctique, sous la Voie lactée et une aurore verte" width="1568" height="672" loading="lazy" decoding="async"></div><figcaption>Interprétation d’artiste. Six nefs descendent dans la nuit polaire (juin est le cœur de l’hiver antarctique), sans aucune lumière. Leur forme reprend celle de la nef de référence du site.</figcaption></figure>
+<ol class="ny-tl"><li><time>8 déc. 2024</time><p>198 expéditionnaires sur Terre, d’après le compteur du compte. <a class="am-b am-s-W" href="#/d/W2?p=1652">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1652">W2 p.1652</a></p></li><li><time>18 déc. 2024</time><p>Nouvelle biographie du compte : leurs demandes ont été entendues, leur présence n’est plus voulue « ni par nous, ni par vos nations » ; ils se préparent à partir. <a class="am-b am-s-W" href="#/d/W2?p=1652">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1652">W2 p.1652</a></p></li><li><time>22 déc. 2024</time><p>96 expéditionnaires. Les images du profil seraient celles d’ADAA 66 et de YU 1, morts sur Terre, selon les éditeurs de la compilation. <a class="am-b am-s-W" href="#/d/W2?p=1652">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1652">W2 p.1652</a></p></li><li><time>31 déc. 2024</time><p>Le compte ferme. <a class="am-b am-s-W" href="#/d/W2?p=1654">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1654">W2 p.1654</a></p></li><li><time>3 et 18 mai 2025</time><p>Le compte rouvre, puis affiche 78 expéditionnaires, dont 36 en Antarctique. <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-0</a></p></li><li><time>20 mai</time><p>78 restent, dont 42 démontent les équipements ; les conditions de voyage deviennent critiques. <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-1</a></p></li><li><time>23 mai</time><p>Six nefs de récupération attendues du 17 au 27 juin : 36 à 42 départs possibles. Six autres pourraient venir en septembre. Les derniers resteront au refuge de l’Antarctique. <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-4</a></p></li><li><time>26 et 30 juin</time><p>24, puis 18 expéditionnaires quittent la Terre. 36 restent en Antarctique. <a class="am-b am-s-K" href="https://www.ummowiki.fr/index.php/Tweets_NOAY_2025/2026" target="_blank" rel="noopener" title="Relevé d’UmmoWiki">UmmoWiki</a> <a class="cite cite-n" href="https://www.ummowiki.fr/index.php/Tweets_NOAY_2025/2026" target="_blank" rel="noopener">statuts</a></p></li><li><time>3 sept.</time><p>Une nef endommagée éjecte son générateur ; une autre est déroutée pour ramener son équipage. Quatre nefs arrivent du 13 au 20 septembre et repartent le 6 octobre ; une reste. <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-16</a></p></li><li><time>13 sept.</time><p>La caverne glacée n’est plus tenable : les derniers s’installent dans un ancien abri au climat plus doux. 16 membres de l’expédition restent, avec 10 d’équipage. <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-17</a></p></li><li><time>21 sept.</time><p>Accident de générateur : trois frères gravement brûlés. <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-18</a></p></li><li><time>16 nov.</time><p>Quatorze sont encore en Antarctique : leur nef est restée avec quatre frères, dont deux en soins hyperbares. <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-20</a></p></li><li><time>11 janv. 2026</time><p>Une sœur gravement blessée meurt pendant le voyage de retour. <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-24</a></p></li><li><time>20 mars</time><p>Huit partent, en deux vagues, à bord de deux vaisseaux automatisés venus de HD 165341. 18 restent. <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-31</a></p></li><li><time>26 mars 2026</time><p>« Tous partis ». <a class="am-b am-s-K" href="https://www.ummowiki.fr/index.php/Tweets_NOAY_2025/2026" target="_blank" rel="noopener" title="Relevé d’UmmoWiki">UmmoWiki</a> <a class="cite cite-n" href="https://www.ummowiki.fr/index.php/Tweets_NOAY_2025/2026" target="_blank" rel="noopener">statut</a></p></li></ol>
+<div class="vt-echo"><b>Les comptes tombent juste.</b> Le 23 mai, le compte annonce 36 à 42 départs en juin : il en compte ensuite 24, puis 18, soit 42, et il reste 36 personnes. En mars, 16 membres de l’expédition et 10 d’équipage font 26 ; huit partent, il en reste 18. Les éditeurs d’UmmoWiki notent la même cohérence.</div>
+</section>
+
+`,
+`<section class="cz-sec" id="ny-3"><h2><span class="n">3</span>Les nefs du retour</h2>
+<p class="cz-idea"><b>L’idée en une phrase.</b> Pour la première fois depuis 1950, les messages décrivent la vie à bord : dix membres d’équipage de même rang, qui se relaient à heures fixes.</p>
+<ul class="cz-facts">
+<li>À bord, l’équipage de dix travaille par tranches d’environ 3,1 heures : 9,3 h de sommeil, deux veilles de 6,2 h au pilotage et à la surveillance, trois pauses de 3,1 h pour les repas et le repos. Tous sont au même rang ; il n’y a pas de capitaine <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-6</a></li>
+<li>Chaque nef emporte jusqu’à huit passagers en plus de son équipage. Dans les refuges, six OOEWAA restaient à poste fixe, avec des soins et des appareils de « fusion moléculaire » ; ce mot n’apparaît pas dans les lettres <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-5</a></li>
+<li>Pour les sorties dans l’atmosphère, deux nefs « sphéro-cylindriques » sont disponibles <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-20</a></li>
+<li>Le départ dépend des conditions « isodynamiques », qui deviennent critiques <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-1</a></li></ul>
+<figure class="vz ny-fig"><header class="vz-h"><span class="vz-k">Schéma</span><h4>Une journée à bord</h4></header>
+<div class="rg"><div class="rg-dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" class="rg-o"/><line class="rg-t M" x1="100.00" y1="8.00" x2="100.00" y2="4.00"/><line class="rg-t" x1="109.62" y1="8.50" x2="109.83" y2="6.51"/><line class="rg-t" x1="119.13" y1="10.01" x2="119.54" y2="8.05"/><line class="rg-t" x1="128.43" y1="12.50" x2="129.05" y2="10.60"/><line class="rg-t" x1="137.42" y1="15.95" x2="138.23" y2="14.13"/><line class="rg-t" x1="146.00" y1="20.33" x2="147.00" y2="18.59"/><line class="rg-t M" x1="154.08" y1="25.57" x2="156.43" y2="22.33"/><line class="rg-t" x1="161.56" y1="31.63" x2="162.90" y2="30.14"/><line class="rg-t" x1="168.37" y1="38.44" x2="169.86" y2="37.10"/><line class="rg-t" x1="174.43" y1="45.92" x2="176.05" y2="44.75"/><line class="rg-t" x1="179.67" y1="54.00" x2="181.41" y2="53.00"/><line class="rg-t" x1="184.05" y1="62.58" x2="185.87" y2="61.77"/><line class="rg-t M" x1="187.50" y1="71.57" x2="191.30" y2="70.33"/><line class="rg-t" x1="189.99" y1="80.87" x2="191.95" y2="80.46"/><line class="rg-t" x1="191.50" y1="90.38" x2="193.49" y2="90.17"/><line class="rg-t" x1="192.00" y1="100.00" x2="194.00" y2="100.00"/><line class="rg-t" x1="191.50" y1="109.62" x2="193.49" y2="109.83"/><line class="rg-t" x1="189.99" y1="119.13" x2="191.95" y2="119.54"/><line class="rg-t M" x1="187.50" y1="128.43" x2="191.30" y2="129.67"/><line class="rg-t" x1="184.05" y1="137.42" x2="185.87" y2="138.23"/><line class="rg-t" x1="179.67" y1="146.00" x2="181.41" y2="147.00"/><line class="rg-t" x1="174.43" y1="154.08" x2="176.05" y2="155.25"/><line class="rg-t" x1="168.37" y1="161.56" x2="169.86" y2="162.90"/><line class="rg-t" x1="161.56" y1="168.37" x2="162.90" y2="169.86"/><line class="rg-t M" x1="154.08" y1="174.43" x2="156.43" y2="177.67"/><line class="rg-t" x1="146.00" y1="179.67" x2="147.00" y2="181.41"/><line class="rg-t" x1="137.42" y1="184.05" x2="138.23" y2="185.87"/><line class="rg-t" x1="128.43" y1="187.50" x2="129.05" y2="189.40"/><line class="rg-t" x1="119.13" y1="189.99" x2="119.54" y2="191.95"/><line class="rg-t" x1="109.62" y1="191.50" x2="109.83" y2="193.49"/><line class="rg-t M" x1="100.00" y1="192.00" x2="100.00" y2="196.00"/><line class="rg-t" x1="90.38" y1="191.50" x2="90.17" y2="193.49"/><line class="rg-t" x1="80.87" y1="189.99" x2="80.46" y2="191.95"/><line class="rg-t" x1="71.57" y1="187.50" x2="70.95" y2="189.40"/><line class="rg-t" x1="62.58" y1="184.05" x2="61.77" y2="185.87"/><line class="rg-t" x1="54.00" y1="179.67" x2="53.00" y2="181.41"/><line class="rg-t M" x1="45.92" y1="174.43" x2="43.57" y2="177.67"/><line class="rg-t" x1="38.44" y1="168.37" x2="37.10" y2="169.86"/><line class="rg-t" x1="31.63" y1="161.56" x2="30.14" y2="162.90"/><line class="rg-t" x1="25.57" y1="154.08" x2="23.95" y2="155.25"/><line class="rg-t" x1="20.33" y1="146.00" x2="18.59" y2="147.00"/><line class="rg-t" x1="15.95" y1="137.42" x2="14.13" y2="138.23"/><line class="rg-t M" x1="12.50" y1="128.43" x2="8.70" y2="129.67"/><line class="rg-t" x1="10.01" y1="119.13" x2="8.05" y2="119.54"/><line class="rg-t" x1="8.50" y1="109.62" x2="6.51" y2="109.83"/><line class="rg-t" x1="8.00" y1="100.00" x2="6.00" y2="100.00"/><line class="rg-t" x1="8.50" y1="90.38" x2="6.51" y2="90.17"/><line class="rg-t" x1="10.01" y1="80.87" x2="8.05" y2="80.46"/><line class="rg-t M" x1="12.50" y1="71.57" x2="8.70" y2="70.33"/><line class="rg-t" x1="15.95" y1="62.58" x2="14.13" y2="61.77"/><line class="rg-t" x1="20.33" y1="54.00" x2="18.59" y2="53.00"/><line class="rg-t" x1="25.57" y1="45.92" x2="23.95" y2="44.75"/><line class="rg-t" x1="31.63" y1="38.44" x2="30.14" y2="37.10"/><line class="rg-t" x1="38.44" y1="31.63" x2="37.10" y2="30.14"/><line class="rg-t M" x1="45.92" y1="25.57" x2="43.57" y2="22.33"/><line class="rg-t" x1="54.00" y1="20.33" x2="53.00" y2="18.59"/><line class="rg-t" x1="62.58" y1="15.95" x2="61.77" y2="14.13"/><line class="rg-t" x1="71.57" y1="12.50" x2="70.95" y2="10.60"/><line class="rg-t" x1="80.87" y1="10.01" x2="80.46" y2="8.05"/><line class="rg-t" x1="90.38" y1="8.50" x2="90.17" y2="6.51"/><path class="rg-a rg-s" style="--i:0" d="M101.80 14.02A86 86 0 0 1 149.08 29.38L136.53 47.45A64 64 0 0 0 101.34 36.01Z"/><path class="rg-a rg-s" style="--i:1" d="M152.00 31.50A86 86 0 0 1 181.22 71.72L160.44 78.95A64 64 0 0 0 138.69 49.02Z"/><path class="rg-a rg-s" style="--i:2" d="M182.33 75.14A86 86 0 0 1 182.33 124.86L161.27 118.50A64 64 0 0 0 161.27 81.50Z"/><path class="rg-a rg-r" style="--i:3" d="M181.22 128.28A86 86 0 0 1 152.00 168.50L138.69 150.98A64 64 0 0 0 160.44 121.05Z"/><path class="rg-a rg-v" style="--i:4" d="M149.08 170.62A86 86 0 0 1 101.80 185.98L101.34 163.99A64 64 0 0 0 136.53 152.55Z"/><path class="rg-a rg-v" style="--i:5" d="M98.20 185.98A86 86 0 0 1 50.92 170.62L63.47 152.55A64 64 0 0 0 98.66 163.99Z"/><path class="rg-a rg-r" style="--i:6" d="M48.00 168.50A86 86 0 0 1 18.78 128.28L39.56 121.05A64 64 0 0 0 61.31 150.98Z"/><path class="rg-a rg-v" style="--i:7" d="M17.67 124.86A86 86 0 0 1 17.67 75.14L38.73 81.50A64 64 0 0 0 38.73 118.50Z"/><path class="rg-a rg-v" style="--i:8" d="M18.78 71.72A86 86 0 0 1 48.00 31.50L61.31 49.02A64 64 0 0 0 39.56 78.95Z"/><path class="rg-a rg-r" style="--i:9" d="M50.92 29.38A86 86 0 0 1 98.20 14.02L98.66 36.01A64 64 0 0 0 63.47 47.45Z"/><circle cx="100" cy="100" r="58" class="rg-c"/></svg>
+<div class="rg-mid"><b>31 h</b><span>10 tranches<br>de 3,1 h</span></div></div>
+<dl class="rg-facts"><div class="rg-ks"><dt><i></i>Sommeil</dt><dd>9,3 h <small>3 tranches</small></dd></div>
+<div class="rg-kv"><dt><i></i>Veille et pilotage</dt><dd>2 × 6,2 h <small>4 tranches</small></dd></div>
+<div class="rg-kr"><dt><i></i>Repas et repos</dt><dd>3 × 3,1 h <small>3 tranches</small></dd></div>
+<div class="rg-hl"><dt>Total</dt><dd>31 h <small>presque un jour d’Oummo : 600 UIW = 30,92 h</small></dd></div></dl></div>
+<figcaption>D’après le message OAY2025-6 : la journée d’un membre d’équipage compte dix tranches de 3,1 h. Le rapprochement avec le jour d’Oummo est le nôtre ; l’ordre des tranches sur le cadran est illustratif. Chaque graduation vaut 10 UIW.</figcaption></figure>
+<figure class="cz-art ny-vid"><div class="ny-vbox"><video muted playsinline preload="metadata" poster="img/ny-bord-poster.webp" src="img/ny-bord.mp4" width="1280" height="720" aria-label="Quatre membres d’équipage inclinés dans leurs fauteuils ; le chef, à gauche, manipule une interface lumineuse transparente qui flotte devant lui"></video><button type="button" class="ny-replay" hidden>↻ Revoir</button></div><figcaption>Interprétation d’artiste. La veille à bord : le chef d’équipage consulte l’interface de la nef. La cabine et l’interface reprennent celles du court métrage Expédition Oummo ; les messages de 2025 ne les décrivent pas.</figcaption></figure>
+<div class="vt-echo"><b>Ce qu’en disent les lettres.</b> Le mot « isodynamique » est celui des lettres : un voyage dépend des conditions USAAGIXOO de l’espace, qui se prévoient à court terme <a class="am-b am-s-D" href="#/d/D45?p=194">Lettre 1967</a> <a class="cite" href="#/d/D45?p=194">D45 p.194</a> En 1950, trois nefs avaient amené 36 personnes près de Digne ; trente membres d’équipage étaient repartis le lendemain <a class="am-b am-s-D" href="#/d/D57-3?p=272">Lettre 1967</a> <a class="cite" href="#/d/D57-3?p=272">D57-3 p.272</a> <a class="am-b am-s-D" href="#/d/D57-4?p=275">Lettre 1967</a> <a class="cite" href="#/d/D57-4?p=275">D57-4 p.275</a> Voir <a class="gx chl" href="#/uewa"><svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="9" ry="3.2"/><path d="M7.5 11.2C8 8.5 9.8 7 12 7s4 1.5 4.5 4.2"/></svg>Les vaisseaux d’Oummo</a> et le court métrage <a class="gx chl" href="#/fablab/film"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Expédition Oummo</a>.</div>
+<h3 class="vt-h3">Deux accidents</h3>
+<ul class="cz-facts">
+<li>Le 3 septembre 2025, une nef endommagée doit éjecter son générateur principal ; une autre est déroutée pour ramener son équipage <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-16</a></li>
+<li>Le 21 septembre, un générateur devient instable, sans doute à cause d’une accumulation de polonium 210 dans le revêtement de l’enceinte. Trois frères sont gravement brûlés <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-18</a></li></ul>
+<div class="vt-gap"><b>Écart.</b> Le polonium 210 existe bien : très radioactif, il se forme dans les réacteurs à partir du bismuth. Le message ne dit pas quel type de générateur était en cause ; les éditeurs du wiki relèvent aussi que le mot « éjection » peut viser l’enceinte ou les personnes.</div>
+</section>
+
+`,
+`<section class="cz-sec" id="ny-4"><h2><span class="n">4</span>Le refuge sous la glace</h2>
+<p class="cz-idea"><b>L’idée en une phrase.</b> Le dernier point d’appui sur Terre est une cavité sous l’inlandsis antarctique, décrite dès 2017 dans les tweets compilés.</p>
+<ul class="cz-facts">
+<li>En 2017, le compte explique avoir déplacé « voici un peu plus de deux ans » sa base de supervision du Groenland vers l’Antarctique : la cavité semi sous-marine du Groenland était trop petite et plus assez discrète <a class="am-b am-s-W" href="#/d/W2?p=1561">Tweets 2017</a> <a class="cite" href="#/d/W2?p=1561">W2 p.1561</a></li>
+<li>Sous l’inlandsis, d’immenses cavités creusées par la chaleur volcanique ; deux d’entre elles, très profondes, servent d’entrepôt et de centre de supervision, partagés avec une autre « ethnie » <a class="am-b am-s-W" href="#/d/W2?p=1561">Tweets 2017</a> <a class="cite" href="#/d/W2?p=1561">W2 p.1561</a> Douze Oummites y sont comptés en 2017 <a class="am-b am-s-W" href="#/d/W2?p=1560">Tweets 2017</a> <a class="cite" href="#/d/W2?p=1560">W2 p.1560</a></li>
+<li>Fin décembre 2024, le compteur en place 42 en Antarctique, plus que sur tout autre continent <a class="am-b am-s-W" href="#/d/W2?p=1654">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1654">W2 p.1654</a></li>
+<li>En septembre 2025, attendre encore des mois dans la caverne glacée n’est plus possible : les derniers rejoignent un ancien abri, dans une région plus douce, que le message ne situe pas <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-17</a> En novembre, une nef reste pourtant en Antarctique avec quatre frères, dont deux en soins hyperbares <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-20</a></li></ul>
+<figure class="cz-art ny-vid"><div class="ny-vbox"><video muted playsinline preload="metadata" poster="img/ny-refuge-poster.webp" src="img/ny-refuge.mp4" width="1280" height="720" aria-label="Une immense cavité de glace bleue sous l’inlandsis, avec un petit campement de capsules blanches, un caisson cylindrique et de la vapeur qui monte du sol volcanique"></video><button type="button" class="ny-replay" hidden>↻ Revoir</button></div><figcaption>Interprétation d’artiste. Le refuge sous l’inlandsis : une cavité creusée par la chaleur volcanique, telle que la décrivent les tweets de 2017. Le campement et le caisson hyperbare sont imaginés.</figcaption></figure>
+<div class="vt-echo"><b>Sur la carte.</b> Le refuge antarctique figure déjà dans <a class="gx chl" href="#/lieux"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Carte des lieux</a>. Les lettres de 1973 parlaient d’autres refuges, souterrains, proposés à quelques correspondants espagnols <a class="am-b am-s-D" href="#/d/D113?p=664">Lettre 1973</a> <a class="cite" href="#/d/D113?p=664">D113 p.664</a></div>
+</section>
+
+`,
+`<section class="cz-sec" id="ny-5"><h2><span class="n">5</span>Ce qu’ils disent laisser derrière eux</h2>
+<p class="cz-idea"><b>L’idée en une phrase.</b> En partant, les expéditionnaires disent démonter des capteurs et arrêter une aide dont personne n’avait connaissance : la prévention des grands séismes.</p>
+<ul class="cz-facts">
+<li>Sur les 78 restants en mai 2025, 42 désactivent ou récupèrent des équipements : capteurs de pression et de température, « injecteurs de boue » sous la croûte terrestre <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-1</a></li>
+<li>Comme deux autres groupes de visiteurs, ils ne surveilleront plus la Terre qu’à distance : c’est la fin de leur aide à la prévention des séismes <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-7</a></li>
+<li>Le noyau terrestre réagirait à l’activité du Soleil : la graine de fer et de nickel fondrait ou grandirait de quelques kilomètres selon sa température <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-14</a> <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-15</a> Le compte disait déjà en 2017 que le noyau s’était réchauffé de 2012 à 2016, puis refroidi ; les éditeurs d’Ummo-ciencias relient eux-mêmes les deux messages <a class="am-b am-s-W" href="#/d/W2?p=1561">Tweets 2017</a> <a class="cite" href="#/d/W2?p=1561">W2 p.1561</a></li>
+<li>La polynie de Maud, une grande ouverture dans la banquise de la mer de Weddell, viendrait d’un « moteur » immense resté hors de contrôle sous la mer <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-8</a></li></ul>
+<figure class="vz ny-fig"><header class="vz-h"><span class="vz-k">Coupe</span><h4>La graine selon le message</h4></header>
+<div class="co"><div class="co-art"><canvas class="co-cv" aria-label="Sphère terrestre en 3D, tranchée pour montrer ses couches"></canvas><span class="co-3t" data-k="0">1</span><span class="co-3t" data-k="1">2</span><span class="co-3t t3" data-k="2">3</span><span class="co-drag">Glisser pour tourner</span><svg viewBox="0 0 400 400" aria-hidden="true"><defs>
+<radialGradient id="cog1" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#b45a33"/><stop offset="1" stop-color="#6e2f22"/></radialGradient>
+<radialGradient id="cog2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf6e"/><stop offset="1" stop-color="#e0822e"/></radialGradient>
+<radialGradient id="cog3" cx="42%" cy="40%" r="60%"><stop offset="0" stop-color="#fffbe9"/><stop offset="1" stop-color="#f4d58f"/></radialGradient>
+<clipPath id="coq"><path d="M200 200 L200 0 A200 200 0 1 1 0 200 Z"/></clipPath></defs>
+<circle cx="200" cy="200" r="184.0" class="co-sh"/>
+<g><circle cx="200" cy="200" r="180.0" fill="url(#cog1)"/><circle cx="200" cy="200" r="98.3" fill="url(#cog2)"/>
+<circle cx="200" cy="200" r="37.0" class="co-meta"/><circle cx="200" cy="200" r="34.5" fill="url(#cog3)"/></g>
+<circle cx="200" cy="200" r="180.0" class="co-rim"/></svg>
+<span class="co-tag" style="left:75.1%;top:75.1%">1</span>
+<span class="co-tag" style="left:62.0%;top:62.0%">2</span>
+<span class="co-tag t3" style="left:50%;top:50%">3</span></div>
+<div class="co-side"><ol class="co-leg"><li><b>Le manteau</b><span>roche, jusqu’à 2 900 km de profondeur</span></li><li><b>Le noyau liquide</b><span>fer fondu, de 2 900 à 5 150 km</span></li><li><b>La graine</b><span>fer et nickel solides (structure « HCP ») · 1 211 km de rayon selon le message, ≈ 1 220 km selon les géophysiciens</span></li><li class="co-lm"><b>La pellicule</b><span>fer « métastable » (structure « BCC ») · 13 km d’épaisseur selon le message</span></li></ol>
+<div class="co-zoom"><div class="co-zh"><b>Loupe sur le bord de la graine</b><div class="co-btn" role="group" aria-label="Température"><button type="button" data-co="hot" aria-pressed="false">Plus chaud</button><button type="button" data-co="" aria-pressed="true">Repos</button><button type="button" data-co="cold" aria-pressed="false">Plus froid</button></div></div>
+<div class="co-band" data-st=""><span class="cb-s">graine</span><span class="cb-m">pellicule</span><span class="cb-l">noyau liquide</span></div>
+<p class="co-note" aria-live="polite">Au repos, une pellicule de 13 km entoure la graine.</p></div></div></div>
+<figcaption>Coupe à l’échelle, d’après le texte des graphiques du message OAY2025-15 (13 août 2025), transcrit par Ummo-ciencias. La pellicule est très exagérée sur la coupe comme sur la loupe.</figcaption></figure>
+<figure class="cz-art ny-vid"><div class="ny-vbox"><video muted playsinline preload="metadata" poster="img/ny-polynie-poster.webp" src="img/ny-polynie.mp4" width="1280" height="720" aria-label="Vue aérienne d’une grande ouverture d’eau sombre dans la banquise, d’où monte une fumée de mer poussée par le vent"></video><button type="button" class="ny-replay" hidden>↻ Revoir</button></div><figcaption>Interprétation d’artiste. La polynie de Maud : une ouverture dans la banquise de la mer de Weddell, en vue aérienne, d’après les photos satellites réelles.</figcaption></figure>
+<div class="vt-gap"><b>Ce que dit la science.</b> La graine terrestre mesure environ 1 220 km de rayon. Ses variations liées au Soleil ne sont pas établies. La polynie de Maud est bien réelle (elle s’est ouverte notamment en 2016 et 2017) ; les océanographes l’expliquent par de l’eau chaude qui remonte au-dessus d’un relief sous-marin, le Maud Rise. Le message décrit le même mouvement d’eau, mais lui donne une autre cause.</div>
+<p>Pour ce que les lettres disent de notre planète, voir <a class="gx chl" href="#/terre"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>La Terre vue d’Oummo</a>.</p>
+</section>
+
+`,
+`<section class="cz-sec" id="ny-6"><h2><span class="n">6</span>Les voisins du ciel</h2>
+<p class="cz-idea"><b>L’idée en une phrase.</b> Les derniers expéditionnaires partent à bord de vaisseaux venus de HD 165341 : une étoile que les lettres de 1966 connaissaient déjà sous un autre nom.</p>
+<ul class="cz-facts">
+<li>Le 20 mars 2026, sans question préalable, le compte annonce qu’aucune nef d’Oummo ne peut garantir un départ à temps : leurs « frères de HD 165341 » les aident. Huit expéditionnaires montent dans deux vaisseaux automatiques spécialement équipés, en orbite lointaine ; les autres suivront <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-31</a></li>
+<li>Fin 2024, les éditeurs de la compilation citaient déjà deux « races amies » venues de HD 191408 et de HD 165341 <a class="am-b am-s-W" href="#/d/W2?p=1653">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1653">W2 p.1653</a></li>
+<li>ʻOumuamua, le premier objet venu d’une autre étoile observé dans le Système solaire (2017), serait le noyau gelé d’un cylindre de transport de glace et d’humus, perdu après une collision <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-9</a> <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-11</a></li></ul>
+<div class="vt-echo"><b>Ce qu’en disent les lettres.</b> HD 165341 est 70 Ophiuchi A. En 1966, la lettre D41-16 nomme cette étoile OOYAUNMEEEI et place autour d’elle IEYIOBAA, la planète du premier contact d’Oummo avec une autre civilisation <a class="am-b am-s-D" href="#/d/D41-16?p=176">Lettre 1966</a> <a class="cite" href="#/d/D41-16?p=176">D41-16 p.176</a> En 2020, une carte relayée par les tweets compte 70 Ophiuchi A parmi sept mondes habités proches <a class="am-b am-s-W" href="#/d/W5?p=1711">Tweets 2020</a> <a class="cite" href="#/d/W5?p=1711">W5 p.1711</a> Voir <a class="gx chl" href="#/autres-mondes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M3 12c3-5 15-5 18 0M3 12c3 5 15 5 18 0"/></svg>Les autres mondes</a>.</div>
+<figure class="vz ny-fig"><header class="vz-h"><span class="vz-k">Carte</span><h4>Les voisins de la Terre</h4></header>
+<div class="sm"><div class="sm-map"><canvas class="sm-cv" aria-label="Carte en 3D des étoiles proches du Soleil"></canvas><div class="sm-lb"></div><span class="sm-drag">Glisser pour tourner</span><span class="sm-ring" style="width:22.50%;left:50.00%;top:70.00%"><em>5 al</em></span><span class="sm-ring" style="width:45.00%;left:50.00%;top:70.00%"><em>10 al</em></span><span class="sm-ring" style="width:67.50%;left:50.00%;top:70.00%"><em>15 al</em></span><span class="sm-ring" style="width:90.00%;left:50.00%;top:70.00%"><em>20 al</em></span><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><line x1="500.0" y1="700.0" x2="185.0" y2="700.0" class="sm-l sm-liu" vector-effect="non-scaling-stroke"/><line x1="500.0" y1="700.0" x2="454.5" y2="236.6" class="sm-l sm-lop" vector-effect="non-scaling-stroke"/><line x1="500.0" y1="700.0" x2="793.7" y2="285.0" class="sm-l sm-lhd" vector-effect="non-scaling-stroke"/></svg>
+<span class="sm-sun" style="left:50%;top:70%"><i></i><b>Soleil</b></span><span class="sm-st sm-iu" style="left:18.50%;top:70.00%"><i></i><b>IUMMA</b></span><span class="sm-st sm-op" style="left:45.45%;top:23.66%"><i></i><b>70 Ophiuchi A</b></span><span class="sm-st sm-hd" style="left:79.37%;top:28.50%"><i></i><b>HD 191408</b></span></div>
+<ul class="sm-leg"><li class="sm-iu"><i></i><div><b>IUMMA · Wolf 424</b><span>≈ 14 années-lumière · l’étoile d’Oummo</span></div></li>
+<li class="sm-op"><i></i><div><b>70 Ophiuchi A · HD 165341</b><span>≈ 16,6 al · OOYAUNMEEEI et sa planète IEYIOBAA (lettre de 1966) ; d’ici partent les derniers expéditionnaires en 2026</span></div></li>
+<li class="sm-hd"><i></i><div><b>HD 191408</b><span>≈ 19,7 al · l’autre « race amie » citée fin 2024</span></div></li></ul></div>
+<figcaption>Positions réelles en trois dimensions, à l’échelle. Le disque gradué est le plan de l’équateur céleste ; chaque étoile y est reliée par un fil qui montre sa hauteur au-dessus ou au-dessous. En gris, quelques voisines connues pour donner l’échelle.</figcaption></figure>
+<figure class="cz-art ny-vid"><div class="ny-vbox"><video muted playsinline preload="metadata" poster="img/ny-oumuamua-poster.webp" src="img/ny-oumuamua.mp4" width="1280" height="720" aria-label="Un objet allongé, brun et rocheux, taché de glace, qui tourne lentement dans l’espace noir ; un de ses bouts est brisé et laisse échapper des débris"></video><button type="button" class="ny-replay" hidden>↻ Revoir</button></div><figcaption>Interprétation d’artiste. ʻOumuamua tel que le décrit le message : un cylindre de glace et d’humus gelés, brisé par une collision.</figcaption></figure>
+<div class="vt-gap"><b>Ce que dit la science.</b> ʻOumuamua, découvert le 19 octobre 2017, est allongé, sans chevelure, et a montré une légère accélération que la gravité seule n’explique pas. Les astronomes penchent pour un fragment naturel ; son origine reste discutée.</div>
+</section>
+
+`,
+`<section class="cz-sec" id="ny-7"><h2><span class="n">7</span>NIEÆBOO 122</h2>
+<figure class="cz-art ny-vid"><div class="ny-vbox"><video muted playsinline preload="metadata" poster="img/ny-flocon-poster.webp" src="img/ny-flocon.mp4" width="1280" height="720" aria-label="Une aigrette de pissenlit en contre-jour doré flotte sur un fond bleu nuit, parmi des flocons flous"></video><button type="button" class="ny-replay" hidden>↻ Revoir</button></div><figcaption>Interprétation d’artiste. Flocon : une aigrette de pissenlit, l’une des images que le compte associe au nom NIEÆBOO. Aucun portrait n’est proposé.</figcaption></figure>
+<div class="vt-portrait ny-mem"><p class="vt-pk">En mémoire</p>
+<p>En janvier 2026, une sœur gravement blessée ne survit pas au voyage de retour. L’équipage réuni n’est arrivé que peu de temps avant sa mort ; elle serait morte en portant secours aux autres <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-24</a></p>
+<p>Quelques jours plus tard, un internaute envoie un concert de rue du Canon de Pachelbel. Le compte le remercie pour cette « magnifique mélodie », qu’il gardera dans ses archives et dédiera à NIEÆBOO 122 <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-25</a></p>
+<p>À une question posée en français, le compte répond en français : le nom se prononce à peu près « NIÉÈBOU » et évoque une texture légère, un petit nuage, un flocon de neige, l’aigrette d’une fleur de pissenlit. La meilleure traduction serait « FLOCON » <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-28</a></p></div>
+<div class="vt-echo"><b>Les autres morts sur Terre.</b> Fin 2024, le compte avait déjà rendu hommage à <a class="chip ac-inl" href="#/acteur/adaa66"><span class="ac-av t-U">A6</span>ADAA 66</a>, l’un des six premiers explorateurs de 1950, et à <a class="chip ac-inl" href="#/acteur/yu1"><span class="ac-av t-U">Y1</span>YU 1</a> <a class="am-b am-s-W" href="#/d/W2?p=1652">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1652">W2 p.1652</a> ADAA 66 apparaît dans le court métrage <a class="gx chl" href="#/fablab/film"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Expédition Oummo</a>.</div>
+</section>
+
+`,
+`<section class="cz-sec" id="ny-8"><h2><span class="n">8</span>Une piste médicale</h2>
+<p class="cz-idea"><b>L’idée en une phrase.</b> Deux messages, à dix-huit mois d’écart, décrivent la même idée : chauffer des particules magnétiques pour détruire des cellules tumorales.</p>
+<ul class="cz-facts">
+<li>En mai 2024, à un internaute dont un collègue a un cancer, le compte répond : des « nanogranules » ferromagnétiques couvertes d’or, injectées dans le sang, se fixeraient sur les cellules hyperactives ; un champ magnétique dosé les chaufferait au-delà de 43 °C <a class="am-b am-s-W" href="#/d/W2?p=1641">Tweets 2024</a> <a class="cite" href="#/d/W2?p=1641">W2 p.1641</a></li>
+<li>En octobre 2025, il précise : des nanoparticules d’oxyde de fer, soumises à un champ magnétique alternatif, guidées par une imagerie magnétique <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-19</a></li></ul>
+<figure class="cz-art"><img src="img/ny-cellule.webp" alt="Une cellule tumorale couverte d’amas de nanoparticules dorées qui chauffent, traversée par les lignes d’un champ magnétique" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Interprétation d’artiste. Des nanoparticules d’oxyde de fer s’amassent sur une cellule tumorale et chauffent sous un champ magnétique alternatif. Illustration de principe : les proportions ne sont pas à l’échelle.</figcaption></figure>
+<div class="vt-gap"><b>Ce que dit la science.</b> Cette technique existe : l’hyperthermie magnétique est étudiée depuis les années 1990 et déjà employée en Europe pour certaines tumeurs du cerveau. Le message ne décrit donc pas une découverte, mais une méthode connue. Il ne remplace en aucun cas un avis médical.</div>
+<p>Pour la médecine décrite dans les lettres, voir <a class="gx chl" href="#/sante"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 12h2l1-2 1.5 4 1-2h1.5"/></svg>Santé et médecine</a>.</p>
+</section>
+
+`,
+`<section class="cz-sec" id="ny-9"><h2><span class="n">9</span>Les messages politiques</h2>
+<p class="cz-idea"><b>L’idée en une phrase.</b> Près d’un message sur trois parle de nations, de votes et d’accords avec des visiteurs : rien de cela ne peut être vérifié.</p>
+<details class="ny-det"><summary>Afficher le résumé des 10 messages politiques</summary>
+<ul class="cz-facts">
+<li>Un vote des nations entre groupes de visiteurs aurait été ouvert le 5 octobre 1965, après une recommandation du Vatican et d’Israël ; il concernerait 4 pays déjà engagés et 21 nouveaux <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-23</a></li>
+<li>Le vote du Venezuela serait irrévocable, intervenu soixante ans après la signature, comme pour l’Iran et l’Éthiopie <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-21</a> <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-22</a> L’Inde, dernier signataire, pourrait faire pencher la décision <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-30</a></li>
+<li>L’enlèvement ou l’assassinat de dirigeants priverait leur pays du statut de nation souveraine pour ce vote <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-29</a></li>
+<li>Les accords prévoiraient 250 000 visiteurs par groupe en 2026, puis au moins deux millions du camp vainqueur en 2066 <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-32</a></li>
+<li>Autres affirmations : une réunion militaire à Bruxelles en décembre 1989 <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-12</a> ; le « peuple d’Orion » <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-10</a> ; des images de visiteurs contestées <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2025, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2025</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-13</a> ; les États-Unis et la Russie contre l’Europe de l’Ouest <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-26</a> ; une liste de sujets médicaux sans détails <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-27</a></li></ul></details>
+<div class="vt-gap"><b>Écart.</b> Ces messages répondent souvent à des questions qui contiennent déjà la thèse. Ils ne s’appuient sur aucune lettre et aucun fait vérifiable. Le site les résume pour être complet, sans les présenter comme des faits.</div>
+</section>
+
+`,
+`<section class="cz-sec" id="ny-10"><h2><span class="n">10</span>Après « Tous partis »</h2>
+<p class="cz-idea"><b>L’idée en une phrase.</b> Le compte devait se taire après le 26 mars 2026 ; il a pourtant encore bougé, ce qui invite à la prudence.</p>
+<ul class="cz-facts">
+<li>Pendant le départ, le wiki relève trois anomalies du compte (2 et 18 octobre, 13 novembre 2025) : bug, piratage, ou alerte adressée à un abonné <a class="am-b am-s-K" href="https://www.ummowiki.fr/index.php/Tweets_NOAY_2025/2026" target="_blank" rel="noopener" title="Relevé d’UmmoWiki">UmmoWiki</a> <a class="cite cite-n" href="https://www.ummowiki.fr/index.php/Tweets_NOAY_2025/2026" target="_blank" rel="noopener">anomalies</a></li>
+<li>Le 28 mai 2026, puis le 7 juin 2026 entre 17 h 37 et 17 h 41, de nouvelles anomalies apparaissent, alors que tous sont censés être partis <a class="am-b am-s-K" href="https://www.ummowiki.fr/index.php/Tweets_NOAY_2025/2026" target="_blank" rel="noopener" title="Relevé d’UmmoWiki">UmmoWiki</a> <a class="cite cite-n" href="https://www.ummowiki.fr/index.php/Tweets_NOAY_2025/2026" target="_blank" rel="noopener">anomalies</a></li></ul>
+<p>Ummo-ciencias ne mentionne pas ces anomalies : sa page s’arrête au message du 21 mars 2026, « dernier publié à ce jour » <a class="am-b am-s-N" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener" title="Tweet de 2026, page W2 en ligne d’Ummo-ciencias (hors PDF de la compilation)">Tweets 2026</a> <a class="cite cite-n" href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">OAY2025-32</a></p>
+<div class="vt-gap"><b>Écart.</b> Un compte qui bouge après le départ annoncé peut avoir été repris par quelqu’un d’autre : c’est justement le risque que le message OAY2025-2 disait vouloir éviter.</div>
+</section>
+
+`,
+`<section class="cz-sec" id="ny-11"><h2><span class="n">11</span>Les 33 messages</h2>
+<p class="cz-idea"><b>L’idée en une phrase.</b> Tous les messages numérotés par Ummo-ciencias, de OAY2025-0 à OAY2025-32, résumés en une phrase et à filtrer par sujet.</p>
+<div class="ny-flt chips" role="group" aria-label="Filtrer par sujet"><button type="button" class="chip" data-f="" aria-pressed="true">Tous <small>33</small></button><button type="button" class="chip" data-f="depart" aria-pressed="false">Le départ <small>4</small></button><button type="button" class="chip" data-f="nefs" aria-pressed="false">Les nefs <small>5</small></button><button type="button" class="chip" data-f="terre" aria-pressed="false">La Terre <small>4</small></button><button type="button" class="chip" data-f="ciel" aria-pressed="false">Le ciel <small>3</small></button><button type="button" class="chip" data-f="sante" aria-pressed="false">Santé <small>1</small></button><button type="button" class="chip" data-f="hommage" aria-pressed="false">Hommage <small>3</small></button><button type="button" class="chip" data-f="compte" aria-pressed="false">Le compte <small>3</small></button><button type="button" class="chip" data-f="politique" aria-pressed="false">Politique <small>10</small></button></div>
+<ol class="ny-list" id="nylist"><li data-t="compte"><span class="ny-num">0</span><div><p class="ny-m"><time>03/05/2025</time><span class="ny-tg t-compte">Le compte</span></p><p>Le compte rouvre avec un nouvel avatar. Le 18 mai, il affiche 78 expéditionnaires : 36 en Antarctique, 18 en Amérique du Nord, 12 en Amérique du Sud, 12 en Europe.</p></div></li><li data-t="depart"><span class="ny-num">1</span><div><p class="ny-m"><time>20/05/2025</time><span class="ny-tg t-depart">Le départ</span></p><p>78 expéditionnaires restent sur Terre ; 42 désactivent ou récupèrent des équipements (capteurs de pression et de température, injecteurs de boue sous la croûte). Ils attendent des nefs : les conditions « isodynamiques » deviennent critiques.</p></div></li><li data-t="compte"><span class="ny-num">2</span><div><p class="ny-m"><time>21/05/2025</time><span class="ny-tg t-compte">Le compte</span></p><p>Le compte est repris pour empêcher qu’un tiers le rouvre en se faisant passer pour eux. Pas de reprise des échanges ; l’observation de la Terre continue depuis l’orbite basse ou la haute atmosphère.</p></div></li><li data-t="compte"><span class="ny-num">3</span><div><p class="ny-m"><time>21/05/2025</time><span class="ny-tg t-compte">Le compte</span></p><p>Presque tous les premiers destinataires sont morts. Leurs descendants et les destinataires plus récents préfèrent se taire, certains par crainte pour leur famille.</p></div></li><li data-t="depart"><span class="ny-num">4</span><div><p class="ny-m"><time>23/05/2025</time><span class="ny-tg t-depart">Le départ</span></p><p>Six nefs attendues du 17 au 27 juin (36 à 42 départs), six autres peut-être en septembre ; les derniers restent au refuge antarctique.</p></div></li><li data-t="nefs"><span class="ny-num">5</span><div><p class="ny-m"><time>24/05/2025</time><span class="ny-tg t-nefs">Les nefs</span></p><p>Six OOEWAA à poste fixe dans les refuges (soins, appareils de « fusion moléculaire »). Chaque nef : 10 membres d’équipage et jusqu’à 8 passagers. Trois nefs de plus sont arrivées.</p></div></li><li data-t="nefs"><span class="ny-num">6</span><div><p class="ny-m"><time>28/05/2025</time><span class="ny-tg t-nefs">Les nefs</span></p><p>À bord, des tranches de 3,1 h : 9,3 h de sommeil, 2 × 6,2 h de veille et de pilotage, 3 × 3,1 h de repas et de repos. Les 10 membres d’équipage sont au même rang.</p></div></li><li data-t="terre"><span class="ny-num">7</span><div><p class="ny-m"><time>08/06/2025</time><span class="ny-tg t-terre">La Terre</span></p><p>Comme les « deux groupes d’amis » cités par la question, ils ne surveilleront plus la Terre qu’à distance : fin de l’aide à la prévention des séismes.</p></div></li><li data-t="terre"><span class="ny-num">8</span><div><p class="ny-m"><time>06/07/2025</time><span class="ny-tg t-terre">La Terre</span></p><p>Réponse à Grok : la polynie de Maud viendrait d’un immense moteur hors de contrôle depuis des millénaires, qui ferait remonter de l’eau chaude le long d’un mont sous-marin.</p></div></li><li data-t="ciel"><span class="ny-num">9</span><div><p class="ny-m"><time>06/07/2025</time><span class="ny-tg t-ciel">Le ciel</span></p><p>ʻOumuamua serait le noyau gelé d’un cylindre de transport de glace et d’humus, perdu après une panne ou une collision.</p></div></li><li data-t="politique"><span class="ny-num">10</span><div><p class="ny-m"><time>10/07/2025</time><span class="ny-tg t-politique">Politique</span></p><p>Le « peuple d’Orion » ne causerait pas de destructions directes, mais les populations déplacées ne pourraient pas être vite rapatriées.</p></div></li><li data-t="ciel"><span class="ny-num">11</span><div><p class="ny-m"><time>11/07/2025</time><span class="ny-tg t-ciel">Le ciel</span></p><p>Suite du n° 9 : une collision probable peu après le départ, avant la vitesse de libération, aurait dévié la trajectoire.</p></div></li><li data-t="politique"><span class="ny-num">12</span><div><p class="ny-m"><time>18/07/2025</time><span class="ny-tg t-politique">Politique</span></p><p>Une réunion de responsables militaires occidentaux à Bruxelles, en décembre 1989, pour une désescalade nucléaire, avec une délégation d’émissaires venus d’ailleurs.</p></div></li><li data-t="ciel"><span class="ny-num">13</span><div><p class="ny-m"><time>31/07/2025</time><span class="ny-tg t-ciel">Le ciel</span></p><p>Commentaire d’images de visiteurs (pilotes, ouvriers, militaires) jugées « apparemment authentiques » ; le wiki les conteste.</p></div></li><li data-t="terre"><span class="ny-num">14</span><div><p class="ny-m"><time>10/08/2025</time><span class="ny-tg t-terre">La Terre</span></p><p>Une baisse de l’activité solaire aurait dilaté le noyau terrestre ; eaux boueuses et poissons morts sur la côte Pacifique seraient un signal d’alarme.</p></div></li><li data-t="terre"><span class="ny-num">15</span><div><p class="ny-m"><time>13/08/2025</time><span class="ny-tg t-terre">La Terre</span></p><p>Deux graphiques sur le lien entre le noyau du Soleil et celui de la Terre : graine de fer-nickel d’environ 1 211 km, pellicule métastable de 5 à 10 km.</p></div></li><li data-t="nefs"><span class="ny-num">16</span><div><p class="ny-m"><time>03/09/2025</time><span class="ny-tg t-nefs">Les nefs</span></p><p>Une nef endommagée éjecte son générateur principal ; une autre est déroutée. Quatre nefs arrivent du 13 au 20 septembre, repartent le 6 octobre ; une reste.</p></div></li><li data-t="depart"><span class="ny-num">17</span><div><p class="ny-m"><time>13/09/2025</time><span class="ny-tg t-depart">Le départ</span></p><p>La caverne glacée n’est plus tenable : installation dans un ancien abri au climat plus doux. 16 membres de l’expédition et 10 d’équipage restent.</p></div></li><li data-t="nefs"><span class="ny-num">18</span><div><p class="ny-m"><time>21/09/2025</time><span class="ny-tg t-nefs">Les nefs</span></p><p>Accident de générateur, probablement dû à une accumulation de polonium 210 dans l’enceinte : trois frères gravement brûlés.</p></div></li><li data-t="sante"><span class="ny-num">19</span><div><p class="ny-m"><time>21/10/2025</time><span class="ny-tg t-sante">Santé</span></p><p>Des nanoparticules d’oxyde de fer chauffées par un champ magnétique alternatif pourraient détruire des cellules tumorales, guidées par l’imagerie.</p></div></li><li data-t="nefs"><span class="ny-num">20</span><div><p class="ny-m"><time>16/11/2025</time><span class="ny-tg t-nefs">Les nefs</span></p><p>Une nef reste en Antarctique avec quatre frères, dont deux en soins hyperbares ; deux nefs sphéro-cylindriques servent aux sorties dans l’atmosphère.</p></div></li><li data-t="politique"><span class="ny-num">21</span><div><p class="ny-m"><time>21/11/2025</time><span class="ny-tg t-politique">Politique</span></p><p>Le vote du Venezuela serait irrévocable, intervenu soixante ans après la signature, comme pour l’Iran et l’Éthiopie.</p></div></li><li data-t="politique"><span class="ny-num">22</span><div><p class="ny-m"><time>05/01/2026</time><span class="ny-tg t-politique">Politique</span></p><p>Reprise du n° 21, avec une autre traduction (« prématuré »).</p></div></li><li data-t="politique"><span class="ny-num">23</span><div><p class="ny-m"><time>07/01/2026</time><span class="ny-tg t-politique">Politique</span></p><p>Le vote, ouvert le 5 octobre 1965, concernerait 4 pays déjà engagés et 21 nouveaux.</p></div></li><li data-t="hommage"><span class="ny-num">24</span><div><p class="ny-m"><time>11/01/2026</time><span class="ny-tg t-hommage">Hommage</span></p><p>Une sœur gravement blessée n’a pas survécu au voyage de retour ; elle serait morte en portant secours aux autres.</p></div></li><li data-t="hommage"><span class="ny-num">25</span><div><p class="ny-m"><time>17/01/2026</time><span class="ny-tg t-hommage">Hommage</span></p><p>Remerciements pour une mélodie (le Canon de Pachelbel, joué dans la rue) : elle sera gardée dans les archives, dédiée à NIEÆBOO 122.</p></div></li><li data-t="politique"><span class="ny-num">26</span><div><p class="ny-m"><time>06/02/2026</time><span class="ny-tg t-politique">Politique</span></p><p>Les États-Unis et la Russie chercheraient à faire s’effondrer l’Europe de l’Ouest.</p></div></li><li data-t="politique"><span class="ny-num">27</span><div><p class="ny-m"><time>12/02/2026</time><span class="ny-tg t-politique">Politique</span></p><p>Une liste de sujets médicaux (greffons, prélèvements sanguins à l’échelle mondiale…) présentée sans détails.</p></div></li><li data-t="hommage"><span class="ny-num">28</span><div><p class="ny-m"><time>14/02/2026</time><span class="ny-tg t-hommage">Hommage</span></p><p>En français : NIEÆBOO se prononce « NIÉÈBOU » et se traduirait par « FLOCON ».</p></div></li><li data-t="politique"><span class="ny-num">29</span><div><p class="ny-m"><time>03/03/2026</time><span class="ny-tg t-politique">Politique</span></p><p>L’enlèvement ou l’assassinat de dirigeants priverait leur pays du statut de nation souveraine pour le vote.</p></div></li><li data-t="politique"><span class="ny-num">30</span><div><p class="ny-m"><time>15/03/2026</time><span class="ny-tg t-politique">Politique</span></p><p>L’Inde, dernier signataire, pourrait faire pencher la décision.</p></div></li><li data-t="depart"><span class="ny-num">31</span><div><p class="ny-m"><time>20/03/2026</time><span class="ny-tg t-depart">Le départ</span></p><p>Faute de nef d’Oummo disponible à temps, huit expéditionnaires partent à bord de deux vaisseaux automatisés venus de HD 165341.</p></div></li><li data-t="politique"><span class="ny-num">32</span><div><p class="ny-m"><time>21/03/2026</time><span class="ny-tg t-politique">Politique</span></p><p>Dernier message à ce jour. Jamais accueillis par les nations, ils ne reviendront pas avant plusieurs années. Les accords prévoiraient 250 000 visiteurs par groupe en 2026, puis deux millions en 2066.</p></div></li></ol>
+<p class="fine">Résumés en français. Les originaux, leurs traductions et les notes des éditeurs sont sur <a href="https://ummo-ciencias.org/Cartas/W2.html" target="_blank" rel="noopener">la page W2 d’Ummo-ciencias</a> ; le wiki les numérote de la même façon, sans le n° 0.</p>
+</section>
+
+`,
+`<section class="cz-sec"><p class="cz-idea">Vu de près, ce départ est raconté avec soin : des chiffres qui se recoupent, des accidents, une mort, une mélodie. C’est aussi le récit le moins vérifiable du dossier : il tient tout entier dans un compte de réseau social, hors de la compilation, et le compte a continué de bouger après la fin annoncée.</p></section>
+<p class="foot">Ce chapitre résume des messages publiés sur X en 2025 et 2026, d’après la page W2 d’Ummo-ciencias et UmmoWiki. Il ne juge pas de leur authenticité ; les lettres restent la source de référence du site.</p>
+
+`];
+function depSphere(){var art=document.querySelector('.co-art');if(!art||!window.THREE)return;var T=window.THREE,cv=art.querySelector('.co-cv');
+var R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+art.classList.add('is3d');R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+var S=new T.Scene(),C=new T.PerspectiveCamera(30,1,.1,50);
+S.add(new T.HemisphereLight(0xdfe8ff,0x1a1030,.75));var L=new T.DirectionalLight(0xffffff,.9);L.position.set(-3,4,-2);S.add(L);
+var G=new T.Group();S.add(G);
+var RC=3480/6371,RI=1221/6371;
+function cvt(w,h,f){var c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);var t=new T.CanvasTexture(c);t.anisotropy=4;return t}
+/* surface stylisée : océans, continents, nuages légers */
+var surf=cvt(1024,512,function(g,w,h){g.fillStyle='#1c4f86';g.fillRect(0,0,w,h);
+ var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(230,240,255,.55)');gr.addColorStop(.1,'rgba(0,0,0,0)');gr.addColorStop(.9,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(240,248,255,.8)');
+ var s=7;function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+ for(var k=0;k<46;k++){var x=rnd()*w,y=h*.18+rnd()*h*.64,r=18+rnd()*60;g.fillStyle=['#3f6b3a','#6b7a3f','#8a7448','#4d7040'][k%4];
+  for(var j=0;j<9;j++){g.beginPath();g.ellipse(x+(rnd()-.5)*r*1.6,y+(rnd()-.5)*r,r*(.4+rnd()*.6),r*(.25+rnd()*.4),rnd()*3,0,7);g.fill()}}
+ g.fillStyle=gr;g.fillRect(0,0,w,h);
+ g.globalAlpha=.18;g.fillStyle='#fff';for(k=0;k<70;k++){g.beginPath();g.ellipse(rnd()*w,rnd()*h,20+rnd()*70,4+rnd()*8,0,0,7);g.fill()}});
+var shell=new T.Mesh(new T.SphereGeometry(1,96,64,0,Math.PI*1.5),new T.MeshStandardMaterial({map:surf,roughness:.8,metalness:0}));G.add(shell);
+/* tranche : anneaux concentriques */
+var meta={v:0};
+function sliceTex(){return cvt(1024,1024,function(g,w,h){var cx=w/2,cy=h/2,R0=w/2;function disc(r,c0,c1){var gg=g.createRadialGradient(cx,cy,0,cx,cy,r);gg.addColorStop(0,c0);gg.addColorStop(1,c1);g.fillStyle=gg;g.beginPath();g.arc(cx,cy,r,0,7);g.fill()}
+ disc(R0,'#c76b3c','#6a2b1f');disc(R0*.985,'#c97a46','#7a3424');
+ disc(R0*RC,'#ffd27a','#e07a2c');
+ g.fillStyle='#ff6fa0';g.beginPath();g.arc(cx,cy,R0*RI*1.09,0,7);g.fill();
+ disc(R0*RI,'#fffbe9','#f1cf82');
+ g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=2;[RC,1].forEach(function(r){g.beginPath();g.arc(cx,cy,R0*r-1,0,7);g.stroke()})})}
+var stx=sliceTex();
+var fm=new T.MeshStandardMaterial({map:stx,side:T.DoubleSide,roughness:.65,metalness:0,emissive:0xffffff,emissiveMap:stx,emissiveIntensity:.55,polygonOffset:true,polygonOffsetFactor:-1});
+var f1=new T.Mesh(new T.CircleGeometry(1,96,Math.PI/2,Math.PI),fm);G.add(f1);
+var f2g=new T.CircleGeometry(1,96,-Math.PI/2,Math.PI);f2g.rotateY(Math.PI/2);var f2=new T.Mesh(f2g,fm);G.add(f2);
+/* la graine en relief, qui dépasse dans l’entaille */
+var core=new T.Mesh(new T.SphereGeometry(RI,64,48),new T.MeshStandardMaterial({color:0xfff2c8,emissive:0xffc766,emissiveIntensity:.55,roughness:.35}));G.add(core);
+var halo=new T.Mesh(new T.SphereGeometry(RI*1.09,48,32),new T.MeshBasicMaterial({color:0xff6fa0,transparent:true,opacity:.22,depthWrite:false}));G.add(halo);
+/* repères 1, 2, 3 */
+var P=[new T.Vector3(-.78,.32,-.0),new T.Vector3(0,-.38,-.2),new T.Vector3(-RI*.45,RI*2.1,-RI*.45)],tags=art.querySelectorAll('.co-3t');
+C.position.set(-3.45,2.25,-3.45);C.lookAt(0,0,0);
+var rotY=0,tilt=0,drag=null,t0=performance.now(),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,target=1,cur=1;
+cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,r:rotY,t:tilt};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',function(e){if(!drag)return;rotY=drag.r+(e.clientX-drag.x)*.01;tilt=Math.max(-.5,Math.min(.5,drag.t+(e.clientY-drag.y)*.006))});
+['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=null})});
+document.querySelectorAll('.co [data-co]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-co');target=v==='hot'?.86:v==='cold'?1.16:1})});
+function size(){var w=art.clientWidth;R.setSize(w,w,false);C.aspect=1;C.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+var vis=true;try{new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(art)}catch(e){}
+var v=new T.Vector3();
+function frame(now){if(!cv.isConnected){try{R.dispose()}catch(e){}return}requestAnimationFrame(frame);if(!vis)return;var t=(now-t0)/1000;
+ var auto=RM||drag?0:Math.sin(t*.35)*.22;G.rotation.y=rotY+auto;G.rotation.x=tilt;
+ cur+=(target-cur)*.06;core.scale.setScalar(cur);var p=RM?1:1+Math.sin(t*1.8)*.05;halo.scale.setScalar(cur*p);
+ R.render(S,C);var w=art.clientWidth;
+ for(var i=0;i<3;i++){v.copy(P[i]);if(i==2)v.multiplyScalar(cur);G.localToWorld(v);v.project(C);tags[i].style.transform='translate('+((v.x+1)/2*w).toFixed(1)+'px,'+((1-v.y)/2*w).toFixed(1)+'px)'}}
+requestAnimationFrame(frame);
+}
+function depStars(){var map=document.querySelector('.sm-map');if(!map||!window.THREE)return;var T=window.THREE,cv=map.querySelector('.sm-cv'),lb=map.querySelector('.sm-lb');
+var R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+map.classList.add('is3d');R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+var S=new T.Scene(),C=new T.PerspectiveCamera(38,1,.1,500),W=new T.Group();S.add(W);
+function pos(ra,dec,d){var a=ra*15*Math.PI/180,b=dec*Math.PI/180;return new T.Vector3(d*Math.cos(b)*Math.cos(a),d*Math.sin(b),-d*Math.cos(b)*Math.sin(a))}
+function hms(h,m,s){return h+m/60+s/3600}function dms(d,m){return d<0?d-m/60:d+m/60}
+var STARS=[
+{k:'sun',n:'Soleil',p:new T.Vector3(0,0,0),c:0xFFD27A,s:2.6,key:1},
+{k:'iu',n:'IUMMA',sub:'Wolf 424 · 14 al',p:pos(hms(12,33,17),dms(9,1),14.05),c:0xA99BFF,s:2.2,key:1},
+{k:'op',n:'70 Ophiuchi A',sub:'HD 165341 · 16,6 al',p:pos(hms(18,5,27),dms(2,30),16.6),c:0xff6fa0,s:2.2,key:1},
+{k:'hd',n:'HD 191408',sub:'19,7 al',p:pos(hms(20,11,11),dms(-36,6),19.7),c:0x5EE0D0,s:2.2,key:1},
+{n:'α du Centaure',p:pos(hms(14,39,36),dms(-60,50),4.37),c:0xcfd6ff,s:1.2},
+{n:'Barnard',nl:1,p:pos(hms(17,57,48),dms(4,41),5.96),c:0xcfd6ff,s:1},
+{n:'Sirius',p:pos(hms(6,45,9),dms(-16,43),8.6),c:0xcfd6ff,s:1.3},
+{n:'ε Eridani',nl:1,p:pos(hms(3,32,56),dms(-9,27),10.5),c:0xcfd6ff,s:1},
+{n:'Procyon',nl:1,p:pos(hms(7,39,18),dms(5,13),11.46),c:0xcfd6ff,s:1.2},
+{n:'τ Ceti',p:pos(hms(1,44,4),dms(-15,56),11.9),c:0xcfd6ff,s:1}];
+var glow=(function(){var c=document.createElement('canvas');c.width=c.height=128;var g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.18,'rgba(255,255,255,.9)');r.addColorStop(.4,'rgba(255,255,255,.25)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
+/* plan de l’équateur céleste : anneaux et rayons */
+function loop(r,op){var pts=[];for(var i=0;i<=128;i++){var a=i/128*Math.PI*2;pts.push(new T.Vector3(r*Math.cos(a),0,r*Math.sin(a)))}return new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x8fa0d8,transparent:true,opacity:op}))}
+[5,10,15,20].forEach(function(r){W.add(loop(r,r%10?.18:.32))});
+for(var i=0;i<12;i++){var a=i/12*Math.PI*2;W.add(new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,0),new T.Vector3(20*Math.cos(a),0,20*Math.sin(a))]),new T.LineBasicMaterial({color:0x8fa0d8,transparent:true,opacity:.1})))}
+var disc=new T.Mesh(new T.CircleGeometry(20,96),new T.MeshBasicMaterial({color:0x7DB8FF,transparent:true,opacity:.05,side:T.DoubleSide,depthWrite:false}));disc.rotation.x=-Math.PI/2;W.add(disc);
+/* fond étoilé */
+var bg=new T.BufferGeometry(),arr=[],s=11;function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+for(i=0;i<700;i++){var u=rnd()*2-1,t=rnd()*Math.PI*2,rr=120+rnd()*60,q=Math.sqrt(1-u*u);arr.push(rr*q*Math.cos(t),rr*u,rr*q*Math.sin(t))}
+bg.setAttribute('position',new T.Float32BufferAttribute(arr,3));S.add(new T.Points(bg,new T.PointsMaterial({color:0xaab4dd,size:.6,transparent:true,opacity:.6})));
+/* étoiles, fils de hauteur, liaisons */
+var labels=[];
+STARS.forEach(function(st){var sp=new T.Sprite(new T.SpriteMaterial({map:glow,color:st.c,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));sp.scale.setScalar(st.s);sp.position.copy(st.p);W.add(sp);
+ if(st.k!=='sun'){var base=new T.Vector3(st.p.x,0,st.p.z);W.add(new T.Line(new T.BufferGeometry().setFromPoints([st.p,base]),new T.LineBasicMaterial({color:st.c,transparent:true,opacity:st.key?.6:.25})));
+  var ft=new T.Mesh(new T.RingGeometry(.25,.4,24),new T.MeshBasicMaterial({color:st.c,transparent:true,opacity:st.key?.7:.3,side:T.DoubleSide}));ft.rotation.x=-Math.PI/2;ft.position.copy(base);W.add(ft)}
+ if(st.key&&st.k!=='sun'){var g=new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,0),st.p]);var ln=new T.Line(g,new T.LineDashedMaterial({color:st.c,dashSize:.6,gapSize:.45,transparent:true,opacity:.9}));ln.computeLineDistances();W.add(ln)}
+ if(st.nl)return;var el=document.createElement('div');el.className='s3l'+(st.key?' k-'+st.k:' ctx');el.innerHTML=st.n+(st.sub?'<small>'+st.sub+'</small>':'');lb.appendChild(el);labels.push({el:el,p:st.p,dy:st.k==='sun'?34:st.key?-14:-8})});
+[10,20].forEach(function(r){var el=document.createElement('div');el.className='s3l rng';el.textContent=r+' al';lb.appendChild(el);labels.push({el:el,p:new T.Vector3(r,0,0),dy:8})});
+var az=-2.1,el0=.58,drag=null,t0=performance.now(),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,idle=0;
+cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,a:az,e:el0};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',function(e){if(!drag)return;az=drag.a-(e.clientX-drag.x)*.008;el0=Math.max(.05,Math.min(1.35,drag.e+(e.clientY-drag.y)*.006))});
+['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=null;idle=performance.now()})});
+function size(){var w=map.clientWidth,h=map.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+var vis=true;try{new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(map)}catch(e){}
+var v=new T.Vector3(),last=performance.now();
+function frame(now){if(!cv.isConnected){try{R.dispose()}catch(e){}return}requestAnimationFrame(frame);if(!vis)return;var dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!RM&&!drag&&now-idle>2500)az+=dt*.12;
+ var D=Math.max(36,22/(Math.tan(19*Math.PI/180)*C.aspect));C.position.set(D*Math.cos(el0)*Math.cos(az),D*Math.sin(el0),D*Math.cos(el0)*Math.sin(az));C.lookAt(0,-.5,0);
+ R.render(S,C);var w=map.clientWidth,h=map.clientHeight;
+ labels.forEach(function(L){v.copy(L.p).project(C);var x=(v.x+1)/2*w,y=(1-v.y)/2*h;L.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%) translateY('+L.dy+'px)';L.el.style.opacity=v.z<1?'':'0'})}
+requestAnimationFrame(frame);
+}
+function viewDepart(){
+  setNav('depart');view.innerHTML=DEP_H.join('');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ny-in-view');io.unobserve(e.target)}}),{threshold:.25});
+  view.querySelectorAll('.ny-fig,.ny-kb').forEach(f=>io.observe(f));
+  view.querySelectorAll('.ny-flt [data-f]').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;
+    view.querySelectorAll('.ny-flt [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    view.querySelectorAll('#nylist li').forEach(li=>{li.hidden=!!f&&li.dataset.t!==f})}));
+
+document.querySelectorAll('.co').forEach(function(c){var band=c.querySelector('.co-band'),note=c.querySelector('.co-note');
+var T={'':'Au repos, une pellicule de 13 km entoure la graine.','hot':'Plus chaud : la pellicule se liquéfie sur 5 à 10 km, la graine solide rétrécit d’autant.','cold':'Plus froid : la pellicule se fige à moitié, la graine grandit de 5 à 10 km.'};
+c.querySelectorAll('[data-co]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-co');band.setAttribute('data-st',v);note.textContent=T[v];
+c.querySelectorAll('[data-co]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})});
+document.querySelectorAll('.sc-pt').forEach(function(p){p.addEventListener('click',function(){var on=p.classList.contains('on');document.querySelectorAll('.sc-pt.on').forEach(function(x){x.classList.remove('on')});if(!on)p.classList.add('on')})});
+document.querySelectorAll('.gt').forEach(function(g){g.closest('.vz').classList.add('ny-fig')});
+
+document.querySelectorAll('.ny-vid').forEach(function(f){var v=f.querySelector('video'),b=f.querySelector('.ny-replay'),done=false,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(){var p=v.play();if(p&&p.catch)p.catch(function(){b.hidden=false;b.textContent='▶ Lire'})}
+v.addEventListener('ended',function(){b.hidden=false;b.textContent='↻ Revoir'});
+b.addEventListener('click',function(){b.hidden=true;v.currentTime=0;play()});
+if(RM){b.hidden=false;b.textContent='▶ Lire';return}
+try{new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;play()}})},{threshold:.6}).observe(v)}catch(e){play()}});  loadThree().then(()=>{if(!view.querySelector('.co-art'))return;try{depSphere()}catch(e){console.error(e)}try{depStars()}catch(e){console.error(e)}}).catch(()=>{});
+  window.scrollTo(0,0);
+}
 function viewAutres(){
   setNav('autres');AMM.sel='ummo';AMM.auto=1;AMM.center='sol';AMM.zoom=1;
   const st={i:0,s:0,a:null};let calcMode='ear';
@@ -13815,7 +14369,8 @@ const CH=[
  ['regards','regards','Vus par les Terriens','regards','reg','Corps, voix, objets, d’après les témoins'],
  ['jesus','jesus','Jésus selon les lettres','jesus','reg','Sa vie, sa survie, le Suaire et les Églises selon 1988'],
  ['parapsy','parapsy','Parapsychologie','parapsy','reg','Médiums, fakirs, guérisseurs : les fraudes démasquées'],
- ['autres','autres-mondes','Autres mondes','planet','reg','Contacts, planètes, visiteurs : les autres peuples']];
+ ['autres','autres-mondes','Autres mondes','planet','reg','Contacts, planètes, visiteurs : les autres peuples'],
+ ['depart','depart','Le grand départ','depart','reg','2025-2026 : le départ des expéditionnaires, d’après les derniers tweets']];
 const TOOLS=[
  ['fablab','fablab','FabLab','fablab','Petits outils interactifs : le ciel du 28 mars 1950, l’OummoTron…'],
  ['explore','','Explorer','archive','Tous les documents, par série, thème et année'],
@@ -13837,7 +14392,7 @@ const CH_REL={histoire:['ummo','coulisses','ciel'],acteurs:['coulisses','regards
  education:['couple','telepathie','journee'],couple:['education','sante','biologie'],travail:['xanmoo','justice','ummo'],justice:['travail','xanmoo','terre'],spiritualite:['jesus','telepathie','cosmologie'],reseau:['education','sante','justice'],
  cosmologie:['espace-temps','maths','uewa'],'espace-temps':['cosmologie','maths','spiritualite'],maths:['cosmologie','xanmoo','ecriture'],technologies:['xanmoo','uewa','regards'],xanmoo:['technologies','travail','maths'],uewa:['ciel','technologies','lieux'],
  ecriture:['mots','glossaire','maths'],mots:['ecriture','glossaire','labo'],
- terre:['regards','jesus','autres-mondes'],regards:['terre','coulisses','acteurs'],jesus:['spiritualite','terre','parapsy'],parapsy:['telepathie','jesus','coulisses'],'autres-mondes':['terre','ciel','uewa']};
+ terre:['regards','jesus','autres-mondes'],regards:['terre','coulisses','acteurs'],jesus:['spiritualite','terre','parapsy'],parapsy:['telepathie','jesus','coulisses'],'autres-mondes':['terre','ciel','uewa'],depart:['lieux','uewa','coulisses']};
 const CHR=new Map();CH.forEach((c,i)=>CHR.set(c[1],{k:c[0],r:c[1],l:c[2],i:c[3],p:c[4],d:c[5],n:i+1}));
 const TLR=new Map();TOOLS.forEach(c=>TLR.set(c[1],{k:c[0],r:c[1],l:c[2],i:c[3],p:'out',d:c[4]}));
 const CHK=new Map();CH.forEach((c,i)=>CHK.set(c[0],i+1));
