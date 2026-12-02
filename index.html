@@ -5080,7 +5080,7 @@ function gapUY(u,nn){const S3=1987-5923/GAPK,S2=S3-6000/GAPK,S1=S2-6000/GAPK;let
 const gapY=y=>{const r=Math.round(y);return(r<0?'−':'')+nf(Math.abs(r))};
 const gapC=n=>nf(Math.round(n/100)*100);
 function gapCompute(nn){const rows=GAPT.map(g=>{const uy=gapUY(g.u,nn);return Object.assign({},g,{uy,gap:g.t.y-uy})});const gs=rows.map(r=>r.gap).sort((a,b)=>a-b),nn_=gs.length;return{rows,med:nn_%2?gs[(nn_-1)/2]:(gs[nn_/2-1]+gs[nn_/2])/2,lo:gs[0],hi:gs[nn_-1]}}
-function gapHTML(){return`<section class="gap" id="gap" aria-labelledby="gaph"><p class="kicker">Estimation</p><h2 id="gaph">Combien d’années d’avance pour Oummo ?</h2><div id="gapbody">${gapBody()}</div></section>`}
+function gapHTML(){return`<section class="gap" id="gap" aria-labelledby="gaph"><h2 id="gaph">Combien d’années d’avance pour Oummo ?</h2><div id="gapbody">${gapBody()}</div></section>`}
 function gapBody(){
   const c=gapCompute(GAPS.nn);const lo=Math.floor((Math.min(...c.rows.map(r=>r.uy),1987-(5923+12000+(GAPS.nn?11750:0))/GAPK)-200)/500)*500,hi=2100,step=(hi-lo)>3000?1000:500;
   const pos=y=>((y-lo)/(hi-lo)*100);
@@ -10167,7 +10167,7 @@ function viewTech(){
   view.innerHTML=`<header class="chaphead"><p class="kicker">Chapitre</p><h1>${chIc('chip')}Technologies oummites</h1>
    <p class="lede">Ce que les lettres décrivent comme techniques d’Oummo : calcul, image, énergie, transport, santé, communication et armes. Chaque fiche dit comment ça marche d’après les lettres et ce qui existe sur Terre aujourd’hui.</p></header>
   <div class="tc-stats"><div><b>${nT}</b><span>technologies</span></div><div><b>${nSt('existe')}</b><span>existent sur Terre</span></div><div><b>${nSt('partiel')+nSt('labo')}</b><span>équivalents partiels ou de laboratoire</span></div><div><b>${nSt('aucun')}</b><span>sans équivalent établi</span></div></div>
-  <section class="gap" id="gap2" aria-labelledby="gaph2"><p class="kicker">Estimation</p><h2 id="gaph2">L’avance technologique d’Oummo, élargie</h2><div id="gapbody2">${gapBody()}</div></section>
+  <section class="gap" id="gap2" aria-labelledby="gaph2"><h2 id="gaph2">L’avance technologique d’Oummo, élargie</h2><div id="gapbody2">${gapBody()}</div></section>
   <section class="cz-sec" id="t-rat"><h2><span class="n">★</span>Ce que la Terre a rattrapé depuis les lettres</h2>
    <p class="cz-idea"><b>Autre mesure.</b> Pour les technologies que les lettres décrivent sans les dater, on ne peut pas calculer d’avance. On peut en revanche mesurer le temps que la Terre a mis à rattraper ce que les lettres décrivaient déjà dans les années 1960 et plus tard.</p>${tecRatHTML()}</section>
   <section class="cz-sec" id="t-cat"><h2><span class="n">★</span>Le catalogue</h2>
