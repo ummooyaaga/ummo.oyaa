@@ -1429,6 +1429,38 @@ a.gx.chl svg{width:.95em;height:.95em;margin-right:.18em;vertical-align:-.12em;f
 .ev-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px}
 .ev-st{color:var(--ink)!important}.ev-d58{border-top:1px dashed var(--line);padding-top:6px}
 .ev-fig{margin:10px 0 0;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--sheet);overflow-x:auto}
+.evf{--a:#ffb547;--v:#8b7cf0;--m:#4ade80;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);padding:clamp(4px,1.4vw,14px)}
+.evf.narrow{grid-template-columns:minmax(0,1fr)}
+.evf-hd .evf-k{font-weight:700;font-size:16.5px}
+.evf-hd .evf-th{color:var(--ink2);font-size:14px;margin:2px 0 12px}
+.evf .t{font-weight:700;font-size:14.5px;line-height:1.25;color:var(--ink)}
+.evf .s{color:var(--ink2);font-size:13px;line-height:1.35;margin-top:2px}
+.evf-pill{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap;color:#062b14;background:var(--m)}
+.evf-ring{position:relative;aspect-ratio:1/0.92}
+.evf-ring svg{position:absolute;inset:0;width:100%;height:100%;min-width:0;overflow:visible}
+.ev-fig .evf svg{min-width:0;width:auto;display:inline-block}
+.ev-fig .evf .evf-ring svg{width:100%;height:100%;display:block}
+.evf-nd{position:absolute;transform:translate(-50%,-50%);width:min(34%,196px);background:#0d1330;border:1px solid color-mix(in srgb,var(--a) 60%,transparent);border-radius:12px;padding:8px 10px;text-align:center;z-index:1}
+.evf-nd.key{background:color-mix(in srgb,var(--a) 16%,#0d1330);border-color:var(--a)}
+.evf-mid{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);text-align:center;color:var(--ink2);font-size:13.5px;width:34%}
+.evf-mid b{display:block;color:var(--a);font-size:22px;line-height:1.1}
+.evf-inp{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.evf-list,.evf.narrow .evf-ring{display:none}
+.evf.narrow .evf-list{display:block}
+.evf-ch .c{background:#0d1330;border:1px solid color-mix(in srgb,var(--v) 60%,transparent);border-radius:12px;padding:9px 12px;text-align:center}
+.evf-ch .c.key{background:color-mix(in srgb,var(--v) 18%,#0d1330);border-color:var(--v)}
+.evf-ch .c.ent{border-color:var(--m);box-shadow:0 0 0 3px color-mix(in srgb,var(--m) 18%,transparent)}
+.evf-ch.l .c{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
+.evf-ch.l .c.key{background:color-mix(in srgb,var(--a) 16%,#0d1330);border-color:var(--a)}
+.evf-ch .dn{display:flex;justify-content:center;height:22px;color:var(--ink2)}
+.evf-ch .c .evf-pill{margin-top:6px}
+.evf-goal{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;color:var(--ink2);font-size:13.5px;text-align:left}
+.evf-spin{display:inline-flex;animation:evfspin 6s linear infinite}
+@keyframes evfspin{to{transform:rotate(360deg)}}
+.evf-flow{animation:evfflow 1.6s linear infinite}
+@keyframes evfflow{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion:reduce){.evf-spin,.evf-flow{animation:none}}
+
 .ev-fig svg{display:block;width:100%;min-width:680px;height:auto;font-family:var(--ui)}
 .ev-cap{font-size:14px;color:var(--ink2);max-width:80ch;margin-top:8px}
 .ev-lab{display:grid;gap:16px;margin:10px 0 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--sheet)}
@@ -7424,7 +7456,7 @@ function viewEvolution(){
  <h2><span class="n">2</span>Two models of evolution</h2>
  <p class="ev-read">On the left, the current model of biology. On the right, that of D58. Both explain how a crab ends up resembling its rock; they differ on one precise point: <b>does the mutation know what the organism needs?</b></p>
  <div class="ev-fig" role="img" aria-label="Comparative diagram: on the left, random mutation then sorting by the environment; on the right, environment perceived by the cell then directed mutation chosen from a krypton catalogue">
-  <svg viewBox="0 0 960 470" id="evflow"></svg>
+  <div id="evflow" class="evf"></div>
  </div>
  <p class="ev-cap">In the current model, information about the environment enters through <b>differential survival</b> (bottom arrow); the mutation itself ignores the environment. In D58, the information enters through <b>the mutation itself</b>.</p>
 </section>
@@ -7629,23 +7661,31 @@ function evInit(){const EVS={ros:[],rafs:[]};EVQ=EVS;
 const A='#ffb547',V='#8b7cf0',G='#a9aecb',INK='#dfe6ff',BG='#0b1024';
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-/* ── schéma des deux modèles ── */
+/* ── schéma des deux modèles (cycle contre chaîne) ── */
 (function(){
- const sv=document.getElementById('evflow');let s=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink2)"/></marker></defs>`;
- const box=(x,y,w,h,lines,col,strong)=>{s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${strong?col:'var(--sheet)'}" fill-opacity="${strong?.16:1}" stroke="${col}" stroke-width="${strong?2:1.4}"/>`;
-  const lh=17,y0=y+h/2-(lines.length-1)*lh/2+5;lines.forEach((t,i)=>{s+=`<text x="${x+w/2}" y="${y0+i*lh}" text-anchor="middle" font-size="${i===0?14:12.5}" font-weight="${i===0?700:400}" fill="${i===0?'var(--ink)':'var(--ink2)'}">${esc(t)}</text>`})};
- const ar=(x1,y1,x2,y2,dash)=>{s+=`<path d="M${x1},${y1}L${x2},${y2}" stroke="var(--ink2)" stroke-width="1.6" fill="none" marker-end="url(#ar)"${dash?' stroke-dasharray="5 4"':''}/>`};
- s+=`<text x="235" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="${A}">Current model</text><text x="725" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="${V}">D58 model</text>`;
- // gauche
- const L=[[110,40,250,58,['Random mutation','blind to the organism’s needs']],[110,130,250,58,['Variation','different individuals']],[110,220,250,58,['Sorting by the environment','visible crabs get eaten'],1],[110,310,250,58,['Unequal reproduction','the well-adapted leave more offspring']],[110,400,250,52,['Next generation','the population has changed']]];
- L.forEach(b=>box(...b.slice(0,5),A,b[5]));for(let i=0;i<4;i++)ar(235,L[i][1]+L[i][3],235,L[i+1][1]-2);
- s+=`<path d="M110,426 C40,426 40,69 108,69" stroke="var(--ink2)" stroke-width="1.4" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="30" y="250" font-size="12" fill="var(--ink2)" transform="rotate(-90 30 250)" text-anchor="middle">accumulation over generations</text>`;
- box(390,220,90,58,['Environment','blue rocks'],'var(--ink2)');ar(390,249,362,249);
- // droite
- const R=[[600,40,250,52,['Environment','blue rocks']],[600,108,250,58,['Perception by the cell','eyes, K and N; waves, 21 cm line']],[600,182,250,52,['Cellular water','emits gravitational waves']],[600,250,250,52,['“Dynamic” krypton','records the message']],[600,318,250,58,['Comparison with the catalogue','“static” krypton: possible forms'],1],[600,392,250,58,['Directed mutation','towards the form already foreseen']]];
- R.forEach(b=>box(...b.slice(0,5),V,b[5]));for(let i=0;i<5;i++)ar(725,R[i][1]+R[i][3],725,R[i+1][1]-2);
- s+=`<text x="880" y="250" font-size="12" fill="var(--ink2)" transform="rotate(90 880 250)" text-anchor="middle">no sorting needed</text>`;
- sv.innerHTML=s})();
+ const el=document.getElementById('evflow');if(!el)return;const T={"L": "Current model", "Lt": "Chance proposes, the environment sorts.", "R": "D58 model", "Rt": "The environment informs the cell, which mutates.", "Ls": [["Random mutation", "blind to the organism’s needs"], ["Variation", "different individuals"], ["Sorting by the environment", "visible crabs get eaten", 1], ["Unequal reproduction", "the well-adapted leave more offspring"], ["Next generation", "the population has changed"]], "Rs": [["Environment", "blue rocks", "ent"], ["Perception by the cell", "eyes, K and N; waves, 21 cm line"], ["Cellular water", "emits gravitational waves"], ["“Dynamic” krypton", "records the message"], ["Comparison with the catalogue", "“static” krypton: possible forms", "key"], ["Directed mutation", "towards the form already foreseen"]], "mil": "environment · blue rocks", "ent": "the environment enters here", "mid": "accumulation over generations", "back": "back to step 1: accumulation over generations", "goal": "form reached, no sorting needed"};
+ const loopIc='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>';
+ const endIc='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>';
+ const arD='<svg width="16" height="22" viewBox="0 0 16 22"><path d="M8 2v15M3.5 13l4.5 5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const pill=t=>`<span class="evf-pill">${esc(t)}</span>`;
+ const EX=50,EY=48,RX=38,RY=37,AN=[-90,-18,54,126,198].map(d=>d*Math.PI/180),pos=AN.map(a=>[EX+RX*Math.cos(a),EY+RY*Math.sin(a)]);
+ const ring=`<div class="evf-ring"><svg aria-hidden="true"></svg>${T.Ls.map(([t,s,k],i)=>`<div class="evf-nd${k?' key':''}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"><div class="t">${i+1}. ${esc(t)}</div><div class="s">${esc(s)}</div></div>`).join('')}<div class="evf-mid"><b class="evf-spin">↻</b>${esc(T.mid)}</div><div class="evf-inp" style="left:90%;top:61%">${pill(T.mil)}</div></div>`;
+ const chain=(arr,cls)=>arr.map(([t,s,k],i)=>`${i?`<div class="dn">${arD}</div>`:''}<div class="c ${k===1?'key':k||''}"><div class="t">${esc(t)}</div><div class="s">${esc(s)}</div>${k==='ent'?pill(T.ent):k===1?pill(T.mil):''}</div>`).join('');
+ el.innerHTML=`<div><div class="evf-hd"><div class="evf-k" style="color:var(--a)">${esc(T.L)}</div><div class="evf-th">${esc(T.Lt)}</div></div>${ring}<div class="evf-list"><div class="evf-ch l">${chain(T.Ls)}<div class="evf-goal"><span class="evf-spin" style="color:var(--a)">${loopIc}</span><span>${esc(T.back)}</span></div></div></div></div>
+ <div><div class="evf-hd"><div class="evf-k" style="color:var(--v)">${esc(T.R)}</div><div class="evf-th">${esc(T.Rt)}</div></div><div class="evf-ch">${chain(T.Rs)}<div class="evf-goal"><span style="color:var(--v)">${endIc}</span><span>${esc(T.goal)}</span></div></div></div>`;
+ const rg=el.querySelector('.evf-ring'),sv=rg.querySelector('svg');
+ const draw=()=>{el.classList.toggle('narrow',el.clientWidth<640);const W=rg.clientWidth,H=rg.clientHeight;if(!W)return;
+  const cx=EX/100*W,cy=EY/100*H,rx=RX/100*W,ry=RY/100*H,pt=a=>[cx+rx*Math.cos(a),cy+ry*Math.sin(a)];
+  let s=`<defs><marker id="evfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${A}"/></marker><marker id="evfm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4ade80"/></marker></defs>`;
+  s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${A}" stroke-opacity=".16" stroke-width="22"/>`;
+  for(let i=0;i<5;i++){let a0=AN[i]+0.42,a1=AN[(i+1)%5]-0.42;if(a1<a0)a1+=Math.PI*2;const [x0,y0]=pt(a0),[x1,y1]=pt(a1);
+   s+=`<path class="evf-flow" d="M${x0.toFixed(1)},${y0.toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}" fill="none" stroke="${A}" stroke-width="2" stroke-dasharray="${RM?'none':'7 3'}" marker-end="url(#evfa)"/>`}
+  if(!RM){const P=`M${(cx+rx).toFixed(1)},${cy.toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 1 1 ${(cx-rx).toFixed(1)},${cy.toFixed(1)} A${rx.toFixed(1)},${ry.toFixed(1)} 0 1 1 ${(cx+rx).toFixed(1)},${cy.toFixed(1)}`;
+   for(let k=0;k<6;k++)s+=`<path d="M-7,-6 L5,0 L-7,6 z" fill="${A}" opacity=".95"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto" begin="${(-k*14/6).toFixed(2)}s" path="${P}"/></path>`}
+  s+=`<path d="M${.93*W},${.645*H} Q${.94*W},${.69*H} ${.89*W},${.715*H}" fill="none" stroke="#4ade80" stroke-width="2" marker-end="url(#evfm)"/>`;
+  sv.innerHTML=s};
+ const ro=new ResizeObserver(draw);ro.observe(el);EVS.ros.push(ro);
+})();
 /* ── formes des phylogénies ── */
 (function(){
  const sv=document.getElementById('evtrees');let s='';let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
